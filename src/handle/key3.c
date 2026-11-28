@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 16:58:45 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 09:48:23 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:30:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,12 @@ void	key_touch_objs_data(t_data *data, int key)
 
 void	reset_sim(t_data *data)
 {
-	REN->offset_x = 0;
-	REN->offset_y = 0;
-	REN->alpha = DEFAULT_ALPHA;
-	REN->beta = DEFAULT_BETA;
-	REN->gamma = 0;
-	REN->scale = 1;
-	REN->z_scale = 1;
+	data->ren->offset_x = 0;
+	data->ren->offset_y = 0;
+	data->ren->alpha = DEFAULT_ALPHA;
+	data->ren->beta = DEFAULT_BETA;
+	data->ren->gamma = 0;
+	data->ren->scale = 1;
+	data->ren->z_scale = 1;
 	render(data);
 }

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 11:17:43 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/10 16:10:41 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/27 13:20:38 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,6 @@ void	free_parse(t_parse *parse, bool complete)
 	{
 		if (parse->fd >= 0)
 			close(parse->fd);
-		free(parse);
-		parse = NULL;
 	}
 }
 
@@ -62,7 +60,7 @@ void	free_data(t_data *data)
 {
 	if (!data)
 		return ;
-	free_parse(data->p, true);
+	free_parse(&data->p, true);
 	free_objs(data->objs);
 	free_mlx(data->mlx);
 	if (data->ren)

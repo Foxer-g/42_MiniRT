@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:59:15 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 09:48:10 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/27 15:50:57 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,17 @@ void	select_objs(t_data *data, int64_t key)
 {
 	if (key == M_SCROLL_UP || key == K_KP_PLUS)
 	{
-		if (REN->s_index >= data->nb_objs - 1)
-			REN->s_index = 0;
+		if (data->ren->s_index >= data->nb_objs - 1)
+			data->ren->s_index = 0;
 		else
-			REN->s_index++;
+			data->ren->s_index++;
 	}
 	else if (key == M_SCROLL_DOWN || key == K_MINUS || key == K_KP_MINUS)
 	{
-		if (REN->s_index <= 0)
-			REN->s_index = data->nb_objs -1;
+		if (data->ren->s_index <= 0)
+			data->ren->s_index = data->nb_objs -1;
 		else
-			REN->s_index--;
+			data->ren->s_index--;
 	}
 	render(data);
 }
@@ -60,34 +60,37 @@ void	generate_control(t_data *data)
 	void		**objs;
 
 	objs = (void **)data->objs;
-	RENC.d_value = 0;
-	RENC.i_value = 0;
-	view_object(data, objs);
-	view_info(data);
+	data->ren->control.d_value = 0;
+	data->ren->control.i_value = 0;
+	view_object(data, data->mlx, &data->ren->control, objs);
+	view_info(data, data->mlx, &data->ren->control);
 }
 
 bool	generate_img(t_data *data)
 {
 	int64_t	i;
 	int64_t	j;
+	t_mlx	*m;
 
+	m = data->mlx;
 	i = -1;
-	if (M->img)
-		mlx_destroy_image(M->mlx, M->img);
-	M->img = mlx_new_image(M->mlx, data->width, data->height);
-	if (!M->img)
+	if (m->img)
+		mlx_destroy_image(m->mlx, m->img);
+	m->img = mlx_new_image(m->mlx, data->width, data->height);
+	if (!m->img)
 		return (error_generic(ERR_NEW_IMG, __func__, true));
-	mlx_clear_window(M->mlx, M->win, (mlx_color){.rgba = RGBA_NULL});
+	mlx_clear_window(m->mlx, m->win, (mlx_color){.rgba = RGBA_NULL});
 	while (++i < data->height)
 	{
 		j = -1;
 		while (++j < data->width)
-			mlx_set_image_pixel(M->mlx, M->img,
+			mlx_set_image_pixel(m->mlx, m->img,
 				j, i, data->img_c[i * data->width + j]);
 	}
-	mlx_put_image_to_window(M->mlx, M->win, M->img, 0, 0);
-	if (!RENS.ctrl)
+	mlx_put_image_to_window(m->mlx, m->win, m->img, 0, 0);
+	if (!data->ren->stor.ctrl)
 		++data->count;
-	printf(D_RED"==="ORANGE"IMAGE : %ld"D_RED"==="RESET"\n", data->count);
+	if (data->ren->stor.ctrl)
+		generate_control(data);
 	return (false);
 }

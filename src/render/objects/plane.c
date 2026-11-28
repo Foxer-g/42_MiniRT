@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 09:55:28 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/20 10:38:53 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 11:25:10 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ double	plane_distance(t_vector origin, t_vector ray, t_plane obj)
 	double	denom;
 	double	t;
 
-	// printf(ORANGE"ENTER PLANE DISTANCE"RESET"\n");
 	denom = vector_dot(obj.normal, ray);
 	if (fabs(denom) < 0.000001)
 		return (-1.0);

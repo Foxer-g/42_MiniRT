@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 11:52:38 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 15:10:57 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:56:06 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 static void	full_screen(t_data *data)
 {
-	if (RENS.full)
+	if (data->ren->stor.full)
 	{
 		data->width = DEF_WIDTH;
 		data->height = DEF_HEIGHT;
 		free(data->img_c);
 		init_img_c(data);
 		fill_control(data);
-		RENS.full = false;
+		data->ren->stor.full = false;
 	}
 	else
 	{
@@ -30,15 +30,22 @@ static void	full_screen(t_data *data)
 		free(data->img_c);
 		init_img_c(data);
 		fill_control(data);
-		RENS.full = true;
+		data->ren->stor.full = true;
 	}
-	mlx_set_window_fullscreen(data->mlx->mlx, data->mlx->win, RENS.full);
+	mlx_set_window_fullscreen(data->mlx->mlx,
+		data->mlx->win, data->ren->stor.full);
 	render(data);
 }
 
 void	ctrl_manage(t_data *data)
 {
-	RENS.ctrl = !RENS.ctrl;
+	if (data->ren->stor.ctrl)
+	{
+		data->ren->stor.diameter = 0;
+		data->ren->stor.radius = 0;
+		data->ren->stor.height = 0;
+	}
+	data->ren->stor.ctrl = !data->ren->stor.ctrl;
 	render(data);
 }
 
@@ -47,21 +54,22 @@ void	central_keyup(int key, void *param)
 	t_data	*data;
 
 	data = (t_data *)param;
-	if (key == K_SPACE && RENS.space)
-		RENS.space = false;
+	if (key == K_SPACE && data->ren->stor.space)
+		data->ren->stor.space = false;
 }
 
 static void	extend_keypress(t_data *data, int key)
 {
-	if (RENS.ctrl && (key == K_KP_1 || key == K_KP_2))
+	if (data->ren->stor.ctrl && (key == K_KP_1 || key == K_KP_2))
 		select_data(data, key);
-	else if (RENS.ctrl
-		&& (RENS.radius || RENS.diameter || RENS.height)
-		&& (key == K_MINUS || key == K_KP_MINUS
+	else if (data->ren->stor.ctrl
+		&& (data->ren->stor.radius || data->ren->stor.diameter
+			|| data->ren->stor.height) && (key == K_MINUS || key == K_KP_MINUS
 			|| key == K_KP_PLUS))
 		key_touch_objs_data(data, key);
-	else if (RENS.ctrl
-		&& !RENS.radius && !RENS.diameter && !RENS.height
+	else if (data->ren->stor.ctrl
+		&& !data->ren->stor.radius && !data->ren->stor.diameter
+		&& !data->ren->stor.height
 		&& (key == K_MINUS || key == K_KP_MINUS || key == K_KP_PLUS))
 		select_objs(data, key);
 }
@@ -110,8 +118,7 @@ static void	print_cylinder(t_cylinder cylinder)//tmp
 
 static void	print_param(t_data *scene)//tmp
 {
-	printf("%s===========%sSCENE_PARAM%s==========%s\n", \
-D_RED, MAG, D_RED, RESET);
+	printf("%s========%sSCENE_PARAM%s=======%s\n", D_RED, MAG, D_RED, RESET);
 	printf("%s-----%sAMBIANT%s-----%s\n", D_RED, ORANGE, D_RED, RESET);
 	printf(ORANGE"ratio = %f"RESET"\n", scene->ambient.brightness);
 	printf(ORANGE"red = %d"RESET"\n", scene->ambient.color.r);
@@ -142,14 +149,12 @@ static void	print_struct(t_data *data)//tmp
 
 	if (!data || !data->objs)
 	{
-		printf("%s===========%sNO_STRUCT_TO_PRINT%s==========%s\n", \
-D_RED, MAG, D_RED, RESET);
+		printf("%s===%sNO_STRUCT_TO_PRINT%s===%s\n", D_RED, MAG, D_RED, RESET);
 		return ;
 	}
 	array = (void **)data->objs;
 	index = -1;
-	printf("%s===========%sSTRUCT_DATA%s==========%s\n", \
-D_RED, MAG, D_RED, RESET);
+	printf("%s===%sSTRUCT_DATA%s===%s\n", D_RED, MAG, D_RED, RESET);
 	while (array[++index])
 	{
 		if (((t_plane *)array[index])->type == OBJ_SPHERE)
@@ -159,16 +164,15 @@ D_RED, MAG, D_RED, RESET);
 		else if (((t_plane *)array[index])->type == OBJ_CYLINDER)
 			print_cylinder(*(t_cylinder *)array[index]);
 		else
-			printf("%s===========%sSTRUCT_UNKNOWN%s==========%s\n", \
-D_RED, MAG, D_RED, RESET);
+			printf("%s===%sSTRUCT_UNKNOWN%s===%s\n", D_RED, MAG, D_RED, RESET);
 	}
 }
 
 static void	key_print(t_data *data, int key)//tmp
 {
-	if (key == K_KP_1)
+	if (key == K_O)
 		print_param(data);
-	if (key == K_KP_2)
+	if (key == K_P)
 		print_struct(data);
 	printf(ORANGE"KEY_PRINT"RESET"\n");
 }
@@ -182,22 +186,23 @@ void	central_keypress(int key, void *param)
 		mlx_loop_end(data->mlx->mlx);
 	else if (key == K_LCTRL)
 		ctrl_manage(data);
-	else if (!RENS.space && !RENS.ctrl && key == K_SPACE)
-		RENS.space = true;
-	else if (!RENS.ctrl && is_rotate(key))
+	else if (!data->ren->stor.space && !data->ren->stor.ctrl && key == K_SPACE)
+		data->ren->stor.space = true;
+	else if (!data->ren->stor.ctrl && is_rotate(key))
 		rotate(data, key);
-	else if (!RENS.ctrl && (key == K_MINUS || key == K_KP_MINUS
+	else if (!data->ren->stor.ctrl && (key == K_MINUS || key == K_KP_MINUS
 			|| key == K_KP_PLUS))
 		zoom(data, key);
 	else if (key == K_F)
 		full_screen(data);
-	else if (!RENS.ctrl && (key == K_KP_0 || key == K_R))
+	else if (!data->ren->stor.ctrl && (key == K_KP_0 || key == K_R))
 		reset_sim(data);
-	else if (!RENS.ctrl && is_k_arrow(key))
+	else if (!data->ren->stor.ctrl && is_k_arrow(key))
 		arrow_move(data, key);
-	else if (!RENS.ctrl && (key == K_KP_DIVIDE || key == K_KP_MULTIPLY))
+	else if (!data->ren->stor.ctrl
+		&& (key == K_KP_DIVIDE || key == K_KP_MULTIPLY))
 		z_scale(data, key);
-	else if (key == K_KP_1 || key == K_KP_2)//tmp
+	else if (key == K_O || key == K_P)//tmp
 		key_print(data, key);
 	else
 		extend_keypress(data, key);

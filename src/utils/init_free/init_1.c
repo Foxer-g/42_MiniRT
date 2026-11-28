@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 11:20:04 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 16:43:23 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:40:20 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,15 @@
 
 void	init_parse(t_data *data)
 {
-	t_parse	*parse;
+	t_parse	parse;
 
-	parse = ft_calloc(sizeof(t_parse), 1);
-	if (!parse)
-		data_malloc_error(data, ERR_MALOC, __func__);
-	parse->line = NULL;
-	parse->fd = NO_FD;
-	parse->error = false;
-	parse->al = false;
-	parse->c = false;
+	parse.obj = NULL;
+	parse.line = NULL;
+	parse.fd = NO_FD;
+	parse.error = false;
+	parse.al = false;
+	parse.c = false;
+	parse.l = false;
 	data->p = parse;
 }
 
@@ -65,10 +64,14 @@ void	init_ren(t_data *data)
 	if (!ren)
 		data_malloc_error(data, ERR_MALOC, __func__);
 	data->ren = ren;
+	ren->offset_x = 0;
+	ren->offset_y = 0;
 	ren->scale = 1;
 	ren->z_scale = 1;
 	ren->alpha = DEFAULT_ALPHA;
 	ren->beta = DEFAULT_BETA;
+	ren->gamma = 0;
+	ren->s_index = 0;
 	fill_control(data);
 }
 

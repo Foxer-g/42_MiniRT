@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 13:57:12 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/12 16:49:57 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:46:22 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static char	*ft_decimal(uint64_t decimal)
 	return (result);
 }
 
-static char	*ft_join_decimal(char *a, char *b, int8_t neg, uint64_t n)
+static char	*ft_join_decimal(char *a, char *b, bool neg, uint64_t n)
 {
 	char	*result;
 
@@ -52,10 +52,10 @@ static char	*ft_join_decimal(char *a, char *b, int8_t neg, uint64_t n)
 
 static void	check_nb(double *nb)
 {
+	if (*nb < 0)
+		*nb = -*nb;
 	if (*nb > 18446744073709)
 		*nb = 18446744073709;
-	else if (*nb < -18446744073709)
-		*nb = -18446744073709;
 }
 
 char	*ft_dtoa(double n)
@@ -63,14 +63,14 @@ char	*ft_dtoa(double n)
 	char		*save[3];
 	double		nb;
 	uint64_t	cop[3];
-	int8_t		negative;
+	bool		negative;
 
-	nb = n;
-	if (nb == 0)
+	if (n == 0)
 		return (ft_strdup("0"));
 	negative = n < 0;
+	nb = n;
 	check_nb(&nb);
-	cop[0] = (uint64_t)(nb * 1000000ULL + 0.5);
+	cop[0] = (uint64_t)(nb * 1000000.0 + 0.5);
 	cop[1] = cop[0] / 1000000ULL;
 	cop[2] = cop[0] % 1000000ULL;
 	save[0] = ft_utoa(cop[1]);

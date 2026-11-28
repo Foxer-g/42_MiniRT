@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 13:44:18 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 09:46:38 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:30:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,16 +34,16 @@ void	select_data(t_data *data, int key)
 
 void	arrow_move(t_data *data, int key)
 {
-	if (RENS.ctrl)
+	if (data->ren->stor.ctrl)
 		return ;
 	else if (key == K_RIGHT || key == K_6)
-		REN->offset_x += SPACE;
+		data->ren->offset_x += SPACE;
 	else if (key == K_LEFT || key == K_4)
-		REN->offset_x -= SPACE;
+		data->ren->offset_x -= SPACE;
 	else if (key == K_UP || key == K_8)
-		REN->offset_y += SPACE;
+		data->ren->offset_y += SPACE;
 	else if (key == K_DOWN || key == K_5)
-		REN->offset_y -= SPACE;
+		data->ren->offset_y -= SPACE;
 	render(data);
 }
 
@@ -54,32 +54,32 @@ void	z_scale(t_data *data, int key)
 	factor = FACTOR;
 	if (key == K_KP_DIVIDE)
 		factor = -factor;
-	REN->z_scale *= exp(factor);
-	if (REN->z_scale <= Z_MIN)
-		REN->z_scale = Z_MIN;
+	data->ren->z_scale *= exp(factor);
+	if (data->ren->z_scale <= Z_MIN)
+		data->ren->z_scale = Z_MIN;
 	render(data);
 }
 
 void	rotate(t_data *data, int key)
 {
 	if (key == K_A)
-		REN->beta -= 0.02;
+		data->ren->beta -= 0.02;
 	else if (key == K_D)
-		REN->beta += 0.02;
+		data->ren->beta += 0.02;
 	else if (key == K_S)
-		REN->alpha -= 0.02;
+		data->ren->alpha -= 0.02;
 	else if (key == K_W)
-		REN->alpha += 0.02;
+		data->ren->alpha += 0.02;
 	else if (key == K_Q)
-		REN->gamma -= 0.02;
+		data->ren->gamma -= 0.02;
 	else if (key == K_E)
-		REN->gamma += 0.02;
-	if (REN->alpha > (2 * M_PI) || REN->alpha < (-2 * M_PI))
-		REN->alpha = 0.0;
-	if (REN->beta > (2 * M_PI) || REN->beta < (-2 * M_PI))
-		REN->beta = 0.0;
-	if (REN->gamma > (2 * M_PI) || REN->gamma < (-2 * M_PI))
-		REN->gamma = 0.0;
+		data->ren->gamma += 0.02;
+	if (data->ren->alpha > (2 * M_PI) || data->ren->alpha < (-2 * M_PI))
+		data->ren->alpha = 0.0;
+	if (data->ren->beta > (2 * M_PI) || data->ren->beta < (-2 * M_PI))
+		data->ren->beta = 0.0;
+	if (data->ren->gamma > (2 * M_PI) || data->ren->gamma < (-2 * M_PI))
+		data->ren->gamma = 0.0;
 	render(data);
 }
 
@@ -90,10 +90,10 @@ void	zoom(t_data *data, int key)
 	factor = FACTOR;
 	if (key == K_MINUS || key == K_KP_MINUS)
 		factor = -factor;
-	REN->offset_x = (data->width / 2)
-		- ((data->width / 2) - REN->offset_x) * exp(factor);
-	REN->offset_y = (data->height / 2)
-		- ((data->height / 2) - REN->offset_y) * exp(factor);
-	REN->scale *= exp(factor);
+	data->ren->offset_x = (data->width / 2)
+		- ((data->width / 2) - data->ren->offset_x) * exp(factor);
+	data->ren->offset_y = (data->height / 2)
+		- ((data->height / 2) - data->ren->offset_y) * exp(factor);
+	data->ren->scale *= exp(factor);
 	render(data);
 }

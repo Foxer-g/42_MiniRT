@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 06:03:03 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/16 10:56:36 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:46:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,4 +37,18 @@ mlx_color	color_cap(t_nc to_cap)
 	res.g = (uint8_t) ft_min(255, to_cap.g);
 	res.b = (uint8_t) ft_min(255, to_cap.b);
 	return (res);
+}
+
+void	fix_data(t_data *scene)
+{
+	int64_t	i;
+
+	scene->ambient.color.a = 255;
+	scene->lights.color.a = 255;
+	i = 0;
+	while (((void **)scene->objs)[i])
+	{
+		((t_plane *)((void **)scene->objs)[i])->color.a = 255;
+		i++;
+	}
 }

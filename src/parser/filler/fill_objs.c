@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 09:33:34 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/10 09:34:17 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 16:59:38 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	fill_sphere(t_data *data, char **obj)
 
 	if (nb_arg(obj) != 4)
 	{
-		error_generic_rt(data->p, ERR_RT_INVALID_DATA, __func__);
+		error_generic_rt(&data->p, ERR_RT_INVALID_DATA, __func__);
 		return ;
 	}
 	sphere.type = OBJ_SPHERE;
@@ -39,7 +39,7 @@ void	fill_plane(t_data *data, char **obj)
 
 	if (nb_arg(obj) != 4)
 	{
-		error_generic_rt(data->p, ERR_RT_INVALID_DATA, __func__);
+		error_generic_rt(&data->p, ERR_RT_INVALID_DATA, __func__);
 		return ;
 	}
 	plane.type = OBJ_PLANE;
@@ -60,7 +60,7 @@ void	fill_cylinder(t_data *data, char **obj)
 
 	if (nb_arg(obj) != 6)
 	{
-		error_generic_rt(data->p, ERR_RT_INVALID_DATA, __func__);
+		error_generic_rt(&data->p, ERR_RT_INVALID_DATA, __func__);
 		return ;
 	}
 	cylinder.type = OBJ_CYLINDER;

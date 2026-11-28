@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 16:11:01 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/13 13:45:33 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 13:20:11 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +46,11 @@ void	reset_img(mlx_context mlx, mlx_image img, int64_t width, int64_t height)
 
 char	*objs_str(void **objs, int32_t index)
 {
-	if (OBJECT->type == OBJ_PLANE)
+	if (((t_plane *)objs[index])->type == OBJ_PLANE)
 		return ("Plane    :");
-	else if (OBJECT->type == OBJ_SPHERE)
+	else if (((t_plane *)objs[index])->type == OBJ_SPHERE)
 		return ("Sphere   :");
-	else if (OBJECT->type == OBJ_CYLINDER)
+	else if (((t_plane *)objs[index])->type == OBJ_CYLINDER)
 		return ("Cylinder :");
 	else
 		return ("Uknown object : ");

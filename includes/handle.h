@@ -6,18 +6,12 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 18:10:41 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 09:36:30 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 15:59:18 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef HANDLE_H
 # define HANDLE_H
-
-# define REN (data->ren)
-# define RENS (data->ren->stor)
-# define RENM (data->ren->mouse)
-# define RENC (data->ren->control)
-# define SP (data->ren->control.sp)
 
 //==========Handle==========//
 void	mlx_option(t_data *data);
@@ -31,7 +25,7 @@ void	central_keypress(int key, void *param);
 void	central_keyup(int key, void *param);
 void	ctrl_manage(t_data *data);
 
-void	rotate(t_data *data, int key);
+void	rotate(t_data *dcata, int key);
 void	zoom(t_data *data, int key);
 void	arrow_move(t_data *data, int key);
 void	z_scale(t_data *data, int key);
@@ -44,8 +38,8 @@ void	reset_sim(t_data *data);
 void	mouse_touch_objs_data(t_data *data, int key);
 void	key_touch_objs_data(t_data *data, int key);
 
-void	view_object(t_data *data, void **objs);
-void	view_info(t_data *data);
+void	view_object(t_data *data, t_mlx *m, t_control *control, void **objs);
+void	view_info(t_data *data, t_mlx *m, t_control *control);
 void	view_coordinate(t_data *data, t_vector vec, uint32_t w, uint32_t h);
 void	view_color(t_data *data, mlx_color color, uint32_t w, uint32_t h);
 void	view_normal(t_data *data, t_vector vec, uint32_t w, uint32_t h);

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:56:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 09:47:52 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:30:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,9 @@ void	mouse_touch_objs_data(t_data *data, int key)
 
 void	drag_cursor(t_data *data)
 {
-	REN->offset_x += (RENM.prev_x - RENM.x);
-	REN->offset_y += (RENM.prev_y - RENM.y);
-	RENM.prev_x = RENM.x;
-	RENM.prev_y = RENM.y;
+	data->ren->offset_x += (data->ren->mouse.prev_x - data->ren->mouse.x);
+	data->ren->offset_y += (data->ren->mouse.prev_y - data->ren->mouse.y);
+	data->ren->mouse.prev_x = data->ren->mouse.x;
+	data->ren->mouse.prev_y = data->ren->mouse.y;
 	render(data);
 }

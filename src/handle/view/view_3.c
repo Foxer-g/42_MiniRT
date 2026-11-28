@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 10:34:44 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/16 16:46:50 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:03:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@ void	view_coordinate(t_data *data, t_vector vec, uint32_t w, uint32_t h)
 {
 	char		*tmp[3];
 
-	tmp[0] = ft_dtoa(vec.x);
-	tmp[1] = ft_dtoa(vec.y);
-	tmp[2] = ft_dtoa(vec.z);
+	tmp[0] = ft_dtoa(vec.x + data->cam_pos_one.x);
+	tmp[1] = ft_dtoa(vec.y + data->cam_pos_one.y);
+	tmp[2] = ft_dtoa(vec.z + data->cam_pos_one.z);
 	if (!tmp[0] || !tmp[1] || !tmp[2])
 	{
 		free_size_arr(tmp, 3);

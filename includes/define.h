@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 10:22:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/20 10:43:11 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/28 15:35:41 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,8 +116,11 @@ the correct format IN "
 # define POS_X 960//screen_center_x
 # define POS_Y 540//screen_center_y
 
-# define DEFAULT_ALPHA 0.5235987756
-# define DEFAULT_BETA 0.32
+// # define DEFAULT_ALPHA 0.5235987756
+// # define DEFAULT_BETA 0.32
+# define DEFAULT_ALPHA 0.0
+# define DEFAULT_BETA 0.0
+# define DEFAULT_GAMMA 0.0
 # define FPS 60
 # define MAX_IMG 99999
 

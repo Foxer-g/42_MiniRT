@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/16 10:18:13 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:31:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -251,13 +251,15 @@ typedef struct s_data
 	int64_t		width;
 	int64_t		count;
 
-	t_parse		*p;
+	t_parse		p;
 	t_amb		ambient;
 	t_cam		camera;
 	t_light		lights;
 	t_mlx		*mlx;
 	t_ren		*ren;
 	COLOR		*img_c;
+	t_vector	reference;
+	t_vector	cam_pos_one;
 
 }	t_data;
 
