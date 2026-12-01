@@ -6,26 +6,29 @@
 /*   By: toespino <toespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/28 17:28:47 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:35:14 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene, VEC right)
+static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene)
 {
 	t_vector	forward;
-	t_vector	up;
+	t_vector	right;
 	t_vector	ray;
 	double		fov;
 
 	forward = scene->camera.orient_vector;
-	up = vector_cross(forward, right);
+	right = vector_cross(forward, scene->right);
 	fov = tan(scene->camera.fov * M_PI / 360.0);
-	ray = vector_add(forward, vector_coordinate(right,
-				(2.0 * (x + 0.5) / scene->width - 1.0) * fov));
-	ray = vector_add(ray, vector_coordinate(up,
-				(1.0 - 2.0 * (y + 0.5) / scene->height)
+	ray = vector_add(forward,
+			vector_coordinate(scene->right,
+				(2.0 * (x + 0.5 + scene->ren->offset_x)
+					/ scene->width - 1.0) * fov));
+	ray = vector_add(ray,
+			vector_coordinate(right, (1.0 - 2.0
+					* (y + 0.5 + scene->ren->offset_y) / scene->height)
 				* fov * scene->height / scene->width));
 	return (ray);
 }
@@ -59,8 +62,9 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene, 
 	int64_t		to_render;
 	double		distance;
 
-	ray = generate_ray(x, y, scene, r);
-	vector_normalize(&ray);
+	ray = generate_ray(x, y, scene);
+	if (!vector_normalize(&ray))
+		return (false);
 	to_render = get_ray_target(ray, scene, &distance);
 	scene->img_c[index] = (mlx_color){.rgba = 0xFFFFFF};
 	if (to_render == -1)
@@ -68,7 +72,8 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene, 
 		scene->img_c[index] = (mlx_color){0};
 		return (true);
 	}
-	point = vector_coordinate(ray, distance);
+	point = vector_add(scene->camera.coordinate,
+			vector_coordinate(ray, distance));
 	if (!process_pixel(point, to_render, scene, &(scene->img_c[index])))
 		return (false);
 	return (true);
@@ -77,23 +82,23 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene, 
 bool	render(t_data *scn)
 {
 	t_vector	up;
-	int64_t		i[2];
+	int64_t		i;
+	int64_t		j;
 
 	up = (t_vector){0, 1, 0};
 	if (fabs(scn->camera.orient_vector.y) > 0.999)
 		up = (t_vector){0, 0, 1};
-	scn->reference = vector_cross(up, scn->camera.orient_vector);
-	vector_normalize(&scn->reference);
-	i[0] = -1;
-	if (!scn->ren->stor.ctrl)
+	data->right = vector_cross(up, data->camera.orient_vector);
+	vector_normalize(&data->right);
+	i = -1;
+	if (!data->ren->stor.ctrl)
 	{
-		while (++i[0] < scn->height)
+		while (++i < data->height)
 		{
-			i[1] = -1;
-			while (++i[1] < scn->width)
-				if (!calculate_pixel(i[1], i[0],
-						i[0] * scn->width + i[1], scn, scn->reference))
-					return (error_generic(ERR_UNKNOW_OBJECT, __func__, true));
+			j = -1;
+			while (++j < data->width)
+				if (!calculate_pixel(j, i, i * data->width + j, data))
+					return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 		}
 	}
 	if (generate_img(scn))

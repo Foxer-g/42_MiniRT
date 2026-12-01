@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 15:24:14 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 14:54:59 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:35:36 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ void	fill_camera(t_data *data, t_parse *p, char **obj)
 	else if (valid_fov(data, obj[3]))
 		return ;
 	data->camera.coordinate = (t_vector){0};
+	data->camera.up_vector = (t_vector){0, 1, 0};
+	data->initial_camera = data->camera;
 	p->c = true;
 }
 

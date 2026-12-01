@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:47:17 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/27 15:11:37 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:23:55 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ double	plane_distance(VEC origin, VEC ray, t_plane obj);
 COLOR	color_incident(COLOR base, COLOR to_add, double r, double bright);
 COLOR	color_cap(t_nc to_cap);
 void	light_add(t_nc *base, COLOR to_add);
-void	fix_data(t_data *scene);
 
 double	vector_norm(VEC vec);
 void	vector_inv(VEC *vec);
@@ -57,6 +56,17 @@ void	vector_normalize(VEC *vec);
 VEC		vector_sub(VEC vec1, VEC vec2);
 VEC		vector_add(VEC vec1, VEC vec2);
 double	vector_dot(VEC vec1, VEC vec2);
-t_vector	vector_cross(t_vector a, t_vector b);
+VEC		vector_cross(t_vector a, t_vector b);
 VEC		vector_coordinate(VEC vec, double t);
+
+//===================//
+
+bool		camera_basis(t_cam *cam, t_vector *forward,
+	t_vector *right, t_vector *up);
+bool		camera_rotate(t_cam *cam, t_cam *initial,
+	t_ren *ren, t_vector world_up);
+bool		update_camera(t_data *data);
+t_vector	rotate_vector(t_vector vec, t_vector axis, double angle);
+//==================//
+
 #endif

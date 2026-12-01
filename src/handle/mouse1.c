@@ -6,26 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 13:47:02 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/26 17:41:38 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:42:06 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
-
-void	zoom_mouse(t_data *data, t_ren *r, int key)
-{
-	double	factor;
-
-	factor = FACTOR;
-	if (key == M_SCROLL_DOWN)
-		factor = -factor;
-	r->offset_x = r->mouse.x - (r->mouse.x - r->offset_x)
-		* ((r->scale * exp(factor)) / r->scale);
-	r->offset_y = r->mouse.y - (r->mouse.y - r->offset_y)
-		* ((r->scale * exp(factor)) / r->scale);
-	r->scale *= exp(factor);
-	render(data);
-}
 
 void	z_scale_mouse(t_data *data, int key)
 {
@@ -40,6 +25,20 @@ void	z_scale_mouse(t_data *data, int key)
 	if (data->ren->z_scale >= Z_MAX)
 		data->ren->z_scale = Z_MAX;
 	render(data);
+}
+
+void	motion_manage(void *param)
+{
+	t_data	*data;
+
+	data = (t_data *)param;
+	mlx_mouse_get_pos(data->mlx->mlx,
+		&data->ren->mouse.x, &data->ren->mouse.y);
+	if (!data->ren->stor.ctrl && data->ren->mouse.l_click)
+		drag_cursor(data);
+	else if (!data->ren->stor.ctrl && (data->ren->mouse.m_click
+			|| data->ren->mouse.r_click))
+		middle_rotate(data);
 }
 
 void	central_scroll(int key, void *param)
@@ -72,6 +71,8 @@ void	central_mouse_up(int key, void *param)
 		data->ren->mouse.l_click = false;
 	if (key == M_MIDDLE && data->ren->mouse.m_click)
 		data->ren->mouse.m_click = false;
+	if (key == M_RIGHT && data->ren->mouse.r_click)
+		data->ren->mouse.r_click = false;
 }
 
 void	central_mouse(int key, void *param)
@@ -86,6 +87,16 @@ void	central_mouse(int key, void *param)
 		data->ren->mouse.prev_x = data->ren->mouse.x;
 		data->ren->mouse.prev_y = data->ren->mouse.y;
 	}
-	else if (!data->ren->stor.ctrl && key == M_LEFT && data->ren->mouse.l_click)
-		drag_cursor(data);
+	else if (key == M_MIDDLE && !data->ren->mouse.m_click)
+	{
+		data->ren->mouse.m_click = true;
+		data->ren->mouse.prev_x = data->ren->mouse.x;
+		data->ren->mouse.prev_y = data->ren->mouse.y;
+	}
+	else if (key == M_RIGHT && !data->ren->mouse.r_click)
+	{
+		data->ren->mouse.r_click = true;
+		data->ren->mouse.prev_x = data->ren->mouse.x;
+		data->ren->mouse.prev_y = data->ren->mouse.y;
+	}
 }

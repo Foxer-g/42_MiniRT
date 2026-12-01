@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 18:10:41 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/26 15:59:18 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:55:42 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,10 @@ void	central_scroll(int key, void *param);
 void	central_keypress(int key, void *param);
 void	central_keyup(int key, void *param);
 void	ctrl_manage(t_data *data);
+void	motion_manage(void *param);
 
 void	rotate(t_data *dcata, int key);
+void	middle_rotate(t_data *data);
 void	zoom(t_data *data, int key);
 void	arrow_move(t_data *data, int key);
 void	z_scale(t_data *data, int key);

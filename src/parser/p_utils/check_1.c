@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 15:32:24 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 14:33:14 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:11:59 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ static bool	check_vector(t_data *data, t_vector *vector, char **arr)
 			return (error_generic_rt(&data->p,
 					ERR_RT_INCORECT_VECTOR, __func__));
 	}
-	vector->x = value[0] - data->cam_pos_one.x;
-	vector->y = value[1] - data->cam_pos_one.y;
-	vector->z = value[2] - data->cam_pos_one.z;
+	vector->x = value[0];
+	vector->y = value[1];
+	vector->z = value[2];
 	return (false);
 }
 
@@ -112,7 +112,6 @@ static bool	check_get_color(t_data *data, mlx_color *color, char **arr)
 	color->r = value[0];
 	color->g = value[1];
 	color->b = value[2];
-	color->rgba = 0;
 	return (false);
 }
 
