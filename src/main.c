@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 11:05:30 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 14:42:59 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:21:23 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ int	main(int ac, char **av)
 		free_data(scene);
 		return (1);
 	}
+	mlx_add_loop_hook(scene->mlx->mlx, motion_manage, scene);
 	mlx_loop(scene->mlx->mlx);
 	free_data(scene);
 	printf(D_RED"=========="MAG"END_OF_PROGRAM"D_RED"========="RESET"\n");

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/08 17:06:35 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 16:08:45 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:37:10 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,6 @@ bool		ad_data_scene_objects(void **arr, void *value, t_kind type);
 bool		ft_isvoid(char *line);
 bool		is_k_arrow(int64_t key);
 bool		is_rotate(int64_t key);
-
-// t_vector	rotate_vector(t_vector vec, t_vector axis, double angle);
 //===================================//
 
 //====For Initialization And Free====//

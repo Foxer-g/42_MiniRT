@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 13:44:18 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/26 17:30:53 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:16:50 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ void	rotate(t_data *data, int key)
 		data->ren->beta = 0.0;
 	if (data->ren->gamma > (2 * M_PI) || data->ren->gamma < (-2 * M_PI))
 		data->ren->gamma = 0.0;
+	// if (update_camera(data))
 	render(data);
 }
 

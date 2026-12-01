@@ -6,11 +6,27 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 18:00:37 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 14:55:19 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:47:29 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
+
+static void	offset_data(t_data *data)
+{
+	int64_t	i;
+
+	i = -1;
+	data->lights.coordinate.x -= data->cam_pos_one.x;
+	data->lights.coordinate.y -= data->cam_pos_one.y;
+	data->lights.coordinate.z -= data->cam_pos_one.z;
+	while (((void **)data->objs)[++i])
+	{
+		((t_plane **)(data->objs))[i]->coordinate.x -= data->cam_pos_one.x;
+		((t_plane **)(data->objs))[i]->coordinate.y -= data->cam_pos_one.y;
+		((t_plane **)(data->objs))[i]->coordinate.z -= data->cam_pos_one.z;
+	}
+}
 
 bool	check_line(t_data *data)
 {
@@ -85,9 +101,7 @@ bool	central_verif(t_data *data, char **av)
 		close(data->p.fd);
 	if (data->p.al && data->p.c && data->p.l)
 	{
-		data->lights.coordinate.x -= data->cam_pos_one.x;
-		data->lights.coordinate.y -= data->cam_pos_one.y;
-		data->lights.coordinate.z -= data->cam_pos_one.z;
+		offset_data(data);
 		return (false);
 	}
 	else

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 13:52:35 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/28 14:47:35 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:05:40 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,14 @@ static double	get_ray_target_extend(t_data *scene, t_vector ray, int64_t i)
 
 	res = -1.0;
 	if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_SPHERE)
-		res = sphere_distance((t_vector){0}, ray, \
-*(t_sphere *)((void **)scene->objs)[i]);
+		res = sphere_distance((t_vector){0}, ray,
+				*(t_sphere *)((void **)scene->objs)[i]);
 	else if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_CYLINDER)
-		res = cylinder_distance((t_vector){0}, ray, \
-*(t_cylinder *)((void **)scene->objs)[i]);
+		res = cylinder_distance((t_vector){0}, ray,
+				*(t_cylinder *)((void **)scene->objs)[i]);
 	else if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_PLANE)
-		res = plane_distance((t_vector){0}, ray, \
-*(t_plane *)((void **)scene->objs)[i]);
+		res = plane_distance((t_vector){0}, ray,
+				*(t_plane *)((void **)scene->objs)[i]);
 	return (res);
 }
 

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/27 17:31:53 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:35:42 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ typedef struct s_mouse
 {
 	bool	l_click;
 	bool	m_click;
+	bool	r_click;
 	int		x;
 	int		y;
 	int		prev_x;
@@ -207,6 +208,7 @@ typedef struct s_cam
 {
 	t_vector	orient_vector;
 	t_vector	coordinate;
+    t_vector	up_vector;
 
 	int32_t		fov;
 }	t_cam;
@@ -254,11 +256,12 @@ typedef struct s_data
 	t_parse		p;
 	t_amb		ambient;
 	t_cam		camera;
+	t_cam       initial_camera;
 	t_light		lights;
 	t_mlx		*mlx;
 	t_ren		*ren;
 	COLOR		*img_c;
-	t_vector	reference;
+	t_vector	right;
 	t_vector	cam_pos_one;
 
 }	t_data;

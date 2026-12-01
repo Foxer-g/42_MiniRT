@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 10:22:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 15:35:41 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:06:38 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ the correct format IN "
 # define ERR_REN_GEN_IMG "an error as happen IN "
 # define ERR_IMPOSSIBLE_IMG "it is impossible to generate any image IN "
 # define ERR_NEW_IMG "mlx_new_image as failed IN "
-# define ERR_UNKNOW_OBJECT "A object provide to render is unknown IN "
+# define ERR_CALCUL_INCORECT "An error occurred during the calculation IN "
 /////////////////////////////////////
 
 # define LOCAL '.'
