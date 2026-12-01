@@ -221,3 +221,11 @@
    fun:start_thread
    fun:clone
 }
+{
+    name
+    Memcheck:Leak
+    fun:*
+    ...
+    obj:*libpulse.so*
+    ...
+}

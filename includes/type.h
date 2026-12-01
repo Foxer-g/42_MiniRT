@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/12 17:23:02 by toespino         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:31:53 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,37 +22,73 @@
 
 //////////TEMPORAIRE_PEUX_CHANGER///////////
 
+typedef struct s_control
+{
+	double		d_value;
+
+	uint32_t	level;
+	uint32_t	p_w;
+	uint32_t	p_h;
+	uint32_t	sp;
+	uint32_t	ob_h;
+	uint32_t	ob_w;
+	uint32_t	in_h;
+	uint32_t	in_w;
+
+	int32_t		i_value;
+}	t_control;
+
+typedef struct s_bool_storage
+{
+	bool	radius;
+	bool	height;
+	bool	diameter;
+	bool	space;
+	bool	ctrl;
+	bool	full;
+}	t_bool_storage;
+
 typedef struct s_mouse
 {
-	bool	left_click;
-	bool	middle_click;
+	bool	l_click;
+	bool	m_click;
 	int		x;
 	int		y;
-	int		cop_x;
-	int		cop_y;
+	int		prev_x;
+	int		prev_y;
 }	t_mouse;
 
 typedef struct s_ren
 {
 	double			offset_x;
 	double			offset_y;
-	double			offset_z;
 	double			scale;
 	double			z_scale;
 	double			alpha;
 	double			beta;
 	double			gamma;
 
-	int32_t			center_x;	
-	int32_t			center_y;
+	int32_t			s_index;
 
-	bool			click_space;
-	bool			full;
-
-	t_mouse			*mouse;
+	t_bool_storage	stor;
+	t_mouse			mouse;
+	t_control		control;
 }	t_ren;
 
 ///////////////////////////////////////////////////
+
+// @doc t_nc
+// @kind type
+// @desc Bloated uncaped color representation with number bigger than 255
+// @field r: uint64_t, red color;
+// @field g: uint64_t, green color;
+// @field b: uint64_t, blue color;
+typedef struct s_nc
+{
+	uint64_t	r;
+	uint64_t	g;
+	uint64_t	b;
+}	t_nc;
 
 // @doc t_vector
 // @kind type
@@ -103,17 +139,18 @@ typedef struct s_sphere
 // @field type: uint8_t, Object indentification field.
 // @field coordinate: [[t_vector]], Cylinder center coordinates.
 // @field color: mlx_color, Cylinder color.
+// @field normal: [[t_vector]], Cylinder normal vector.
 // @field height: double, Cylinder height.
 // @field diameter: double, Cylinder diameter.
-// @field normal: [[t_vector]], Cylinder normal vector.
 typedef struct s_cylinder
 {
 	uint8_t			type;	
 	t_vector		coordinate;
 	COLOR			color;
+	t_vector		normal;
+
 	double			height;
 	double			diameter;
-	t_vector		normal;
 }	t_cylinder;
 
 // @doc t_light
@@ -148,7 +185,6 @@ typedef struct s_amb
 // @field error: bool, identifier use in the parsing to stop the program.
 // @field al: bool, identifier use in the parsing to block replication of data.
 // @field c: bool, identifier use in the parsing to block replication of data.
-// @field l: bool, identifier use in the parsing to block replication of data.
 typedef struct s_parse
 {
 	char	**obj;
@@ -186,6 +222,7 @@ typedef struct s_mlx
 	mlx_context	mlx;
 	mlx_window	win;
 	mlx_image	img;
+	mlx_image	c_img;
 }	t_mlx;
 
 typedef enum s_kind
@@ -207,19 +244,23 @@ typedef enum s_kind
 // @field width: int32_t, Window width in pixels.
 typedef struct s_data
 {
-	void	*objs;
+	void		*objs;
 
-	t_parse	*p;
-	t_amb	ambient;
-	t_cam	camera;
-	t_light	lights;
-	t_mlx	*mlx;
-	t_ren	*ren;
-	COLOR	*img_c;
+	int32_t		nb_objs;
+	int64_t		height;
+	int64_t		width;
+	int64_t		count;
 
-	int32_t	height;
-	int32_t	width;
-	int64_t	count;
+	t_parse		p;
+	t_amb		ambient;
+	t_cam		camera;
+	t_light		lights;
+	t_mlx		*mlx;
+	t_ren		*ren;
+	COLOR		*img_c;
+	t_vector	reference;
+	t_vector	cam_pos_one;
+
 }	t_data;
 
 typedef struct s_strtod

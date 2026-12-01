@@ -12,14 +12,7 @@
 
 #include "miniRT.h"
 
-static void	free_mlx_map(t_ren *map)
-{
-	if (!map)
-		return ;
-	free (map);
-}
-
-void	free_objs(void *objs)
+static void	free_objs(void *objs)
 {
 	t_header	*header;
 	uintmax_t	i;
@@ -47,8 +40,6 @@ void	free_parse(t_parse *parse, bool complete)
 	{
 		if (parse->fd >= 0)
 			close(parse->fd);
-		free(parse);
-		parse = NULL;
 	}
 }
 
@@ -69,11 +60,12 @@ void	free_data(t_data *data)
 {
 	if (!data)
 		return ;
-	free_parse(data->p, true);
+	free_parse(&data->p, true);
 	free_objs(data->objs);
 	free_mlx(data->mlx);
-	free_mlx_map(data->ren);
+	if (data->ren)
+		free(data->ren);
 	if (data->img_c)
-		free (data->img_c);
+		free(data->img_c);
 	free(data);
 }

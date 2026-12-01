@@ -18,25 +18,6 @@ bool	ff_free(void *input)
 	return (false);
 }
 
-void	create_img(t_data *scene)
-{
-	int64_t	i;
-	int64_t	j;
-
-	i = 0;
-	while (i < scene->height)
-	{
-		j = 0;
-		while (j < scene->width)
-		{
-			mlx_set_image_pixel(scene->mlx->mlx, scene->mlx->img,
-				j, i, scene->img_c[i * scene->width + j]);
-			j++;
-		}
-		i++;
-	}
-}
-
 int64_t	get_ray_target(t_vector ray, t_data *scene, double *distance)
 {
 	double	closest;

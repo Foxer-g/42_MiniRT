@@ -6,7 +6,7 @@
 /*   By: toespino <toespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/17 04:35:01 by toespino         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:28:47 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,30 +76,27 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene, 
 
 bool	render(t_data *scn)
 {
-	t_vector	r;
 	t_vector	up;
 	int64_t		i[2];
 
-	fix_data(scn);
 	up = (t_vector){0, 1, 0};
 	if (fabs(scn->camera.orient_vector.y) > 0.999)
 		up = (t_vector){0, 0, 1};
-	r = vector_cross(up, scn->camera.orient_vector);
-	vector_normalize(&r);
+	scn->reference = vector_cross(up, scn->camera.orient_vector);
+	vector_normalize(&scn->reference);
 	i[0] = -1;
-	while (++i[0] < scn->height)
+	if (!scn->ren->stor.ctrl)
 	{
-		i[1] = -1;
-		while (++i[1] < scn->width)
-			if (!calculate_pixel(i[1], i[0], i[0] * scn->width + i[1], scn, r))
-				return (true);
+		while (++i[0] < scn->height)
+		{
+			i[1] = -1;
+			while (++i[1] < scn->width)
+				if (!calculate_pixel(i[1], i[0],
+						i[0] * scn->width + i[1], scn, scn->reference))
+					return (error_generic(ERR_UNKNOW_OBJECT, __func__, true));
+		}
 	}
-	scn->mlx->img = mlx_new_image(scn->mlx->mlx,
-			scn->width, scn->height);
-	if (!scn->mlx->img)
+	if (generate_img(scn))
 		return (true);
-	create_img(scn);
-	mlx_put_image_to_window(scn->mlx->mlx, scn->mlx->win,
-		scn->mlx->img, 0, 0);
 	return (false);
 }
