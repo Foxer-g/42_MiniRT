@@ -55,7 +55,7 @@ static bool process_pixel(t_vector point, int64_t index,
     return (false);
 }
 
-static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene, VEC r)
+static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene)
 {
 	t_vector	ray;
 	t_vector	point;
@@ -88,16 +88,16 @@ bool	render(t_data *scn)
 	up = (t_vector){0, 1, 0};
 	if (fabs(scn->camera.orient_vector.y) > 0.999)
 		up = (t_vector){0, 0, 1};
-	data->right = vector_cross(up, data->camera.orient_vector);
-	vector_normalize(&data->right);
+	scn->right = vector_cross(up, scn->camera.orient_vector);
+	vector_normalize(&scn->right);
 	i = -1;
-	if (!data->ren->stor.ctrl)
+	if (!scn->ren->stor.ctrl)
 	{
-		while (++i < data->height)
+		while (++i < scn->height)
 		{
 			j = -1;
-			while (++j < data->width)
-				if (!calculate_pixel(j, i, i * data->width + j, data))
+			while (++j < scn->width)
+				if (!calculate_pixel(j, i, i * scn->width + j, scn))
 					return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 		}
 	}

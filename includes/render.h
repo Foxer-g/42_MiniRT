@@ -16,18 +16,6 @@
 # define VEC t_vector
 # define COLOR mlx_color
 
-// @doc t_nc
-// @kind type
-// @desc Bloated uncaped color representation with number bigger than 255
-// @field r: uint64_t, red color;
-// @field g: uint64_t, green color;
-// @field b: uint64_t, blue color;
-typedef struct s_nc
-{
-	uint64_t	r;
-	uint64_t	g;
-	uint64_t	b;
-}	t_nc;
 
 bool	render(t_data *scene);
 COLOR	render_point(VEC point, t_data *scene, uint64_t index, VEC normal);
@@ -52,7 +40,7 @@ void	light_add(t_nc *base, COLOR to_add);
 
 double	vector_norm(VEC vec);
 void	vector_inv(VEC *vec);
-void	vector_normalize(VEC *vec);
+bool	vector_normalize(VEC *vec);
 VEC		vector_sub(VEC vec1, VEC vec2);
 VEC		vector_add(VEC vec1, VEC vec2);
 double	vector_dot(VEC vec1, VEC vec2);
