@@ -79,26 +79,30 @@ static bool	intersect_ray(t_vector origin, t_vector ray,
 	return (false);
 }
 
+static COLOR	obj_color(t_data *scene, uint64_t index)
+{
+	return (((t_plane **)scene->objs)[index]->color);
+}
+
 t_nc	get_color(t_vector point, t_data *scene, uint64_t index, t_vector normal)
 {
 	double		incidence;
 	double		denom;
 	t_vector	light_ray;
-	mlx_color	new_color;
 	t_nc		res;
 
 	res = (t_nc){0};
+	light_add(&res, color_incident(obj_color(scene, index),
+			scene->ambient.color, 1.0, scene->ambient.brightness));
 	light_ray = vector_sub(scene->lights.coordinate, point);
 	incidence = vector_dot(normal, light_ray);
 	if (incidence <= 0.0 || intersect_ray(point, light_ray, index, scene))
 		return (res);
-	denom = sqrt(vector_dot(normal, normal)
-			* vector_dot(light_ray, light_ray));
+	denom = sqrt(vector_dot(normal, normal) * vector_dot(light_ray, light_ray));
 	if (denom == 0.0)
 		return (res);
 	incidence /= denom;
-	new_color = color_incident(((t_plane *)((void **)scene->objs)[index])->color,
-			scene->lights.color, incidence, scene->lights.brightness);
-	light_add(&res, new_color);
+	light_add(&res, color_incident(obj_color(scene, index),
+			scene->lights.color, incidence, scene->lights.brightness));
 	return (res);
 }
