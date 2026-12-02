@@ -12,13 +12,20 @@
 
 #include "miniRT.h"
 
+#define PL t_plane
+#define CY t_cylinder
+#define SP t_sphere
+#define PL_DI plane_distance
+#define CY_DI cylinder_distance
+#define SP_DI sphere_distance
+
 bool	ff_free(void *input)
 {
 	free(input);
 	return (false);
 }
 
-int64_t	get_ray_target(t_vector ray, t_data *scene, double *distance)
+int64_t	get_ray_target(t_vector ray, t_data *s, double *distance)
 {
 	double	closest;
 	double	res;
@@ -28,18 +35,15 @@ int64_t	get_ray_target(t_vector ray, t_data *scene, double *distance)
 	closest = DBL_MAX;
 	i = -1;
 	index = -1;
-	while (((void **)scene->objs)[++i])
+	while (((void **)s->objs)[++i])
 	{
 		res = -1.0;
-		if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_SPHERE)
-			res = sphere_distance((t_vector){0}, ray,
-					*(t_sphere *)((void **)scene->objs)[i]);
-		else if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_CYLINDER)
-			res = cylinder_distance((t_vector){0}, ray,
-					*(t_cylinder *)((void **)scene->objs)[i]);
-		else if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_PLANE)
-			res = plane_distance((t_vector){0}, ray,
-					*(t_plane *)((void **)scene->objs)[i]);
+		if (((PL *)((void **)s->objs)[i])->type == OBJ_SPHERE)
+			res = SP_DI((t_vector){0}, ray, *(SP *)((void **)s->objs)[i]);
+		else if (((PL *)((void **)s->objs)[i])->type == OBJ_CYLINDER)
+			res = CY_DI((t_vector){0}, ray, *(CY *)((void **)s->objs)[i]);
+		else if (((PL *)((void **)s->objs)[i])->type == OBJ_PLANE)
+			res = PL_DI((t_vector){0}, ray, *(PL *)((void **)s->objs)[i]);
 		if (res > 0.0 && res < closest)
 		{
 			closest = res;
@@ -65,7 +69,8 @@ static bool	intersect_ray(t_vector origin, t_vector ray,
 			if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_SPHERE)
 				t = sphere_distance(origin, ray,
 						*(t_sphere *)((void **)scene->objs)[i]);
-			else if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_CYLINDER)
+			else if (((t_plane *)((void **)scene->objs)[i])->type ==
+					OBJ_CYLINDER)
 				t = cylinder_distance(origin, ray,
 						*(t_cylinder *)((void **)scene->objs)[i]);
 			else if (((t_plane *)((void **)scene->objs)[i])->type == OBJ_PLANE)
@@ -89,12 +94,8 @@ static t_vector	face_viewer(t_vector point, t_data *scene, t_vector normal)
 	return (normal);
 }
 
-static COLOR	obj_color(t_data *scene, uint64_t index)
-{
-	return (((t_plane **)scene->objs)[index]->color);
-}
-
-t_nc	get_color(t_vector point, t_data *scene, uint64_t index, t_vector normal)
+t_nc	get_color(t_vector point, t_data *scene, uint64_t index,
+	t_vector normal)
 {
 	double		incidence;
 	double		denom;
@@ -102,7 +103,7 @@ t_nc	get_color(t_vector point, t_data *scene, uint64_t index, t_vector normal)
 	t_nc		res;
 
 	res = (t_nc){0};
-	light_add(&res, color_incident(obj_color(scene, index),
+	light_add(&res, color_incident(((t_plane **)scene->objs)[index]->color,
 			scene->ambient.color, 1.0, scene->ambient.brightness));
 	normal = face_viewer(point, scene, normal);
 	light_ray = vector_sub(scene->lights.coordinate, point);
@@ -113,7 +114,7 @@ t_nc	get_color(t_vector point, t_data *scene, uint64_t index, t_vector normal)
 	if (denom == 0.0)
 		return (res);
 	incidence /= denom;
-	light_add(&res, color_incident(obj_color(scene, index),
+	light_add(&res, color_incident(((t_plane **)scene->objs)[index]->color,
 			scene->lights.color, incidence, scene->lights.brightness));
 	return (res);
 }

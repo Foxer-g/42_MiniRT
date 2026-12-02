@@ -22,7 +22,7 @@ bool	vector_normalize(t_vector *vec)
 	double	norm;
 
 	norm = vector_norm(*vec);
-	if (norm < 1e-12) // pour eviter division par 0
+	if (norm < 1e-12)
 		return (false);
 	vec->x /= norm;
 	vec->y /= norm;

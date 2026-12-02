@@ -16,7 +16,6 @@
 # define VEC t_vector
 # define COLOR mlx_color
 
-
 bool	render(t_data *scene);
 COLOR	render_point(VEC point, t_data *scene, uint64_t index, VEC normal);
 
@@ -44,17 +43,15 @@ bool	vector_normalize(VEC *vec);
 VEC		vector_sub(VEC vec1, VEC vec2);
 VEC		vector_add(VEC vec1, VEC vec2);
 double	vector_dot(VEC vec1, VEC vec2);
-VEC		vector_cross(t_vector a, t_vector b);
+VEC		vector_cross(VEC a, VEC b);
 VEC		vector_coordinate(VEC vec, double t);
 
 //===================//
 
-bool		camera_basis(t_cam *cam, t_vector *forward,
-	t_vector *right, t_vector *up);
-bool		camera_rotate(t_cam *cam, t_cam *initial,
-	t_ren *ren, t_vector world_up);
-bool		update_camera(t_data *data);
-t_vector	rotate_vector(t_vector vec, t_vector axis, double angle);
+bool	camera_basis(t_cam *cam, VEC *forward, VEC *right, VEC *up);
+bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, VEC world_up);
+bool	update_camera(t_data *data);
+VEC		rotate_vector(VEC vec, VEC axis, double angle);
 //==================//
 
 #endif

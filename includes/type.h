@@ -208,7 +208,7 @@ typedef struct s_cam
 {
 	t_vector	orient_vector;
 	t_vector	coordinate;
-    t_vector	up_vector;
+	t_vector	up_vector;
 
 	int32_t		fov;
 }	t_cam;
@@ -256,7 +256,7 @@ typedef struct s_data
 	t_parse		p;
 	t_amb		ambient;
 	t_cam		camera;
-	t_cam       initial_camera;
+	t_cam		initial_camera;
 	t_light		lights;
 	t_mlx		*mlx;
 	t_ren		*ren;
