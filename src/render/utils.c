@@ -79,6 +79,16 @@ static bool	intersect_ray(t_vector origin, t_vector ray,
 	return (false);
 }
 
+static t_vector	face_viewer(t_vector point, t_data *scene, t_vector normal)
+{
+	t_vector	view;
+
+	view = vector_sub(point, scene->camera.coordinate);
+	if (vector_dot(normal, view) > 0.0)
+		vector_inv(&normal);
+	return (normal);
+}
+
 static COLOR	obj_color(t_data *scene, uint64_t index)
 {
 	return (((t_plane **)scene->objs)[index]->color);
@@ -94,6 +104,7 @@ t_nc	get_color(t_vector point, t_data *scene, uint64_t index, t_vector normal)
 	res = (t_nc){0};
 	light_add(&res, color_incident(obj_color(scene, index),
 			scene->ambient.color, 1.0, scene->ambient.brightness));
+	normal = face_viewer(point, scene, normal);
 	light_ray = vector_sub(scene->lights.coordinate, point);
 	incidence = vector_dot(normal, light_ray);
 	if (incidence <= 0.0 || intersect_ray(point, light_ray, index, scene))
