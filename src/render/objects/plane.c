@@ -44,6 +44,6 @@ bool	plane_intersect(t_vector ray, t_plane obj)
 
 bool	render_plane(t_vector p, int32_t i, t_data *scene, COLOR *pixel)
 {
-	*pixel = render_point(p, scene, i, ((t_plane *)(scene->objs))[i].normal);
+	*pixel = render_point(p, scene, i, ((t_plane **)(scene->objs))[i]->normal);
 	return (true);
 }
