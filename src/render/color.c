@@ -36,5 +36,6 @@ mlx_color	color_cap(t_nc to_cap)
 	res.r = (uint8_t) ft_min(255, to_cap.r);
 	res.g = (uint8_t) ft_min(255, to_cap.g);
 	res.b = (uint8_t) ft_min(255, to_cap.b);
+	res.a = 255;
 	return (res);
 }
