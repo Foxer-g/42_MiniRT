@@ -92,6 +92,7 @@ numerical value betwen [0:180] IN"
 # define ERR_RT_FORMAT_VECTOR "Wrong format used, correct format x.x,x.x,x.x IN "
 # define ERR_RT_INVALID_ORIENT "The orientation must be betwen [-1.0:1.0] IN "
 # define ERR_RT_NULL_VECTOR "Null vector is not permit IN "
+# define ERR_RT_PRECISION_VECTOR "Precision error IN "
 
 /////DOUBLE/////
 # define ERR_RT_VOID_DOUBLE "No double as been provided IN "

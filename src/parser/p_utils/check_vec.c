@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:43:31 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 16:47:16 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 07:22:06 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,12 @@ static bool	check_normal(t_data *data, t_vector *vector, char **arr)
 	vector->x = value[0];
 	vector->y = value[1];
 	vector->z = value[2];
-	if (vector->x < 1e-6 && vector->y < 1e-6 && vector->z < 1e-6)
+	if (vector->x == 0 && vector->y == 0 && vector->z == 0)
 		return (error_generic_rt(&data->p,
 				ERR_RT_NULL_VECTOR, __func__, arr));
+	else if (vector->x < 1e-6 && vector->y < 1e-6 && vector->z < 1e-6)
+		return (error_generic_rt(&data->p,
+				ERR_RT_PRECISION_VECTOR, __func__, arr));
 	return (false);
 }
 
