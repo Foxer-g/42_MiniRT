@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/01 17:35:42 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:52:23 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -211,6 +211,7 @@ typedef struct s_cam
     t_vector	up_vector;
 
 	int32_t		fov;
+	int32_t		cop_fov;
 }	t_cam;
 
 // @doc t_mlx

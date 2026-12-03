@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 08:24:04 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/26 16:24:59 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:16:35 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,6 @@ bool		valid_fov(t_data *data, char *str);
 bool		valid_brightness(t_data *data, char *str);
 bool		valid_vector(t_data *data, t_vector *vector, char *str, bool type);
 bool		valid_color(t_data *data, mlx_color *color, char *str);
-bool		valid_double(t_data *data, double *value, char *str);
+bool		valid_double(t_data *data, double *value, char *str, uint16_t type);
 //===========================//
 #endif

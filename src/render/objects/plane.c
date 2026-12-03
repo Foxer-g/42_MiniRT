@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 09:55:28 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/01 11:02:07 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:12:01 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,6 @@ bool	plane_intersect(t_vector ray, t_plane obj)
 
 bool	render_plane(t_vector p, int32_t i, t_data *scene, COLOR *pixel)
 {
-	*pixel = render_point(p, scene, i, ((t_plane *)(scene->objs))[i].normal);
+	*pixel = render_point(p, scene, i, ((t_plane **)(scene->objs))[i]->normal);
 	return (true);
 }

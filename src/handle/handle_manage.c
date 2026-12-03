@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:59:15 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 17:40:59 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 06:56:05 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 void	select_objs(t_data *data, int64_t key)
 {
-	if (key == M_SCROLL_UP || key == K_KP_PLUS)
+	if (key == M_SCROLL_DOWN || key == K_KP_PLUS)
 	{
 		if (data->ren->s_index >= data->nb_objs - 1)
 			data->ren->s_index = 0;
 		else
 			data->ren->s_index++;
 	}
-	else if (key == M_SCROLL_DOWN || key == K_MINUS || key == K_KP_MINUS)
+	else if (key == M_SCROLL_UP || key == K_MINUS || key == K_KP_MINUS)
 	{
 		if (data->ren->s_index <= 0)
 			data->ren->s_index = data->nb_objs -1;
@@ -33,6 +33,7 @@ void	select_objs(t_data *data, int64_t key)
 
 void	mlx_option(t_data *data)
 {
+	mlx_set_fps_goal(data->mlx->mlx, FPS);
 	mlx_set_window_position(data->mlx->mlx, data->mlx->win,
 		POS_X - (data->width / 2), POS_Y - (data->height / 2));
 	mlx_set_fps_goal(data->mlx->mlx, FPS);
@@ -62,8 +63,8 @@ void	generate_control(t_data *data)
 	objs = (void **)data->objs;
 	data->ren->control.d_value = 0;
 	data->ren->control.i_value = 0;
-	view_object(data, data->mlx, &data->ren->control, objs);
-	view_info(data, data->mlx, &data->ren->control);
+	view_object(data, &data->ren->control, objs);
+	view_info(data, &data->ren->control);
 }
 
 bool	generate_img(t_data *data)

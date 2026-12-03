@@ -6,21 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 10:34:44 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/26 17:30:53 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:44:47 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
-
-void	view_message(t_data *data, char *msg, uint32_t w, uint32_t h)
-{
-	t_control	*control;
-
-	control = &data->ren->control;
-	mlx_string_put(data->mlx->mlx, data->mlx->win, w,
-		(h - (++control->level * control->p_h)),
-		(mlx_color){.rgba = RGBA_ORANGE}, msg);
-}
 
 void	view_plane(t_data *data, void **objs, uint32_t w, uint32_t h)
 {
