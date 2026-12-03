@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/08 17:06:35 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 11:37:10 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:57:57 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ void		data_malloc_error\
 (t_data *data, char *error, const char *location);
 
 bool		error_perror_b(char *error, const char *loc, int type, int fd);
-bool		error_generic_rt(t_parse *p, char *error_message, const char *loc);
+bool		error_generic_rt(t_parse *p, char *error_message, const char *loc, char **array);
 bool		error_generic(char *error_message, const char *loc, bool operator);
 //=====================================//
 #endif

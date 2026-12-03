@@ -6,7 +6,7 @@
 /*   By: toespino <toespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/01 17:35:14 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:05:58 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene)
 		return (false);
 	to_render = get_ray_target(ray, scene, &distance);
 	scene->img_c[index] = (mlx_color){.rgba = 0xFFFFFF};
+	scene->img_c[index] = (mlx_color){.rgba = RGBA_MAG};
 	if (to_render == -1)
 	{
 		scene->img_c[index] = (mlx_color){0};

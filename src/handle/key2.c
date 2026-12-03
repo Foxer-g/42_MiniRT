@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 13:44:18 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 14:16:50 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:03:50 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,14 +36,14 @@ void	arrow_move(t_data *data, int key)
 {
 	if (data->ren->stor.ctrl)
 		return ;
-	else if (key == K_RIGHT || key == K_6)
+	else if (key == K_RIGHT || key == K_KP_6)
 		data->ren->offset_x += SPACE;
-	else if (key == K_LEFT || key == K_4)
+	else if (key == K_LEFT || key == K_KP_4)
 		data->ren->offset_x -= SPACE;
-	else if (key == K_UP || key == K_8)
-		data->ren->offset_y += SPACE;
-	else if (key == K_DOWN || key == K_5)
+	else if (key == K_UP || key == K_KP_8)
 		data->ren->offset_y -= SPACE;
+	else if (key == K_DOWN || key == K_KP_5)
+		data->ren->offset_y += SPACE;
 	render(data);
 }
 
@@ -98,3 +98,18 @@ void	zoom(t_data *data, int key)
 	data->ren->scale *= exp(factor);
 	render(data);
 }
+
+// void	zoom(t_data *data, int key)
+// {
+// 	double	factor;
+
+// 	factor = FACTOR;
+// 	if (key == K_MINUS || key == K_KP_MINUS)
+// 		factor = -factor;
+// 	data->ren->offset_x = (data->width / 2)
+// 		- ((data->width / 2) - data->ren->offset_x) * exp(factor);
+// 	data->ren->offset_y = (data->height / 2)
+// 		- ((data->height / 2) - data->ren->offset_y) * exp(factor);
+// 	data->ren->scale *= exp(factor);
+// 	render(data);
+// }

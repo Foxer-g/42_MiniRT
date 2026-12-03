@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 10:22:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 14:06:38 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:52:20 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,9 @@
 regognize please try with a valid one IN "
 # define ERR_NO_PARAM "You must give at least a Camera a Light \
 and the Ambient light to start a simulation IN "
+# define ERR_NO_OBJS "For the simulation to run, you must provide it with \
+these parameters and at least one object IN "
+# define ERR_RT_DEFAULT " IN "
 
 /////RATIO/////
 # define ERR_RT_FORMAT_RATIO "Wrong format used, correct format x.x IN"
@@ -86,20 +89,23 @@ numerical value betwen [0:180] IN"
 /////VECTOR/////
 # define ERR_RT_INCORECT_VECTOR "A vector is not in the correct format IN "
 # define ERR_RT_VOID_VECTOR "No vector as been provided IN "
-# define ERR_RT_FORMAT_VECTOR "Wrong format used, correct format x.x,x.x,x.x IN"
+# define ERR_RT_FORMAT_VECTOR "Wrong format used, correct format x.x,x.x,x.x IN "
 # define ERR_RT_INVALID_ORIENT "The orientation must be betwen [-1.0:1.0] IN "
+# define ERR_RT_NULL_VECTOR "Null vector is not permit IN "
 
 /////DOUBLE/////
 # define ERR_RT_VOID_DOUBLE "No double as been provided IN "
 # define ERR_RT_INCORECT_DOUBLE "A double is not in the correct format IN "
-# define ERR_RT_FORMAT_DOUBLE "Wrong format used, correct format x.x IN"
+# define ERR_RT_FORMAT_DOUBLE "Wrong format used, correct format x.x IN "
+# define ERR_RT_OBJS_VALUE "Value in objects must be superior to 0 IN "
+
 
 /////BRIGHTNESS/////
 # define ERR_RT_VOID_BRIGHTNESS "No brightness as been provided IN "
 # define ERR_RT_INVALID_BRIGHTNESS "The brightness is not in \
 the correct format IN "
-# define ERR_RT_INCORECT_BRIGHTNESS "The brightness must be betwen [0:1] IN"
-# define ERR_RT_FORMAT_BRIGHTNESS "Wrong format used, correct format x.x IN"
+# define ERR_RT_INCORECT_BRIGHTNESS "The brightness must be betwen [0:1] IN "
+# define ERR_RT_FORMAT_BRIGHTNESS "Wrong format used, correct format x.x IN "
 
 /////RENDER/////
 # define ERR_REN_GEN_IMG "an error as happen IN "

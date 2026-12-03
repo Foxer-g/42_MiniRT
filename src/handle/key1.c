@@ -6,73 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 11:52:38 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 16:16:11 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:40:05 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
-
-static void	full_screen(t_data *data)
-{
-	if (data->ren->stor.full)
-	{
-		data->width = DEF_WIDTH;
-		data->height = DEF_HEIGHT;
-		free(data->img_c);
-		init_img_c(data);
-		fill_control(data);
-		data->ren->stor.full = false;
-	}
-	else
-	{
-		data->width = POS_X * 2;
-		data->height = POS_Y * 2;
-		free(data->img_c);
-		init_img_c(data);
-		fill_control(data);
-		data->ren->stor.full = true;
-	}
-	mlx_set_window_fullscreen(data->mlx->mlx,
-		data->mlx->win, data->ren->stor.full);
-	render(data);
-}
-
-void	ctrl_manage(t_data *data)
-{
-	if (data->ren->stor.ctrl)
-	{
-		data->ren->stor.diameter = 0;
-		data->ren->stor.radius = 0;
-		data->ren->stor.height = 0;
-	}
-	data->ren->stor.ctrl = !data->ren->stor.ctrl;
-	render(data);
-}
-
-void	central_keyup(int key, void *param)
-{
-	t_data	*data;
-
-	data = (t_data *)param;
-	if (key == K_SPACE && data->ren->stor.space)
-		data->ren->stor.space = false;
-}
-
-static void	extend_keypress(t_data *data, int key)
-{
-	if (data->ren->stor.ctrl && (key == K_KP_1 || key == K_KP_2))
-		select_data(data, key);
-	else if (data->ren->stor.ctrl
-		&& (data->ren->stor.radius || data->ren->stor.diameter
-			|| data->ren->stor.height) && (key == K_MINUS || key == K_KP_MINUS
-			|| key == K_KP_PLUS))
-		key_touch_objs_data(data, key);
-	else if (data->ren->stor.ctrl
-		&& !data->ren->stor.radius && !data->ren->stor.diameter
-		&& !data->ren->stor.height
-		&& (key == K_MINUS || key == K_KP_MINUS || key == K_KP_PLUS))
-		select_objs(data, key);
-}
 
 static void	print_sphere(t_sphere sphere)//tmp
 {
@@ -177,6 +115,71 @@ static void	key_print(t_data *data, int key)//tmp
 	printf(ORANGE"KEY_PRINT"RESET"\n");
 }
 
+static void	full_screen(t_data *data)
+{
+	if (data->ren->stor.full)
+	{
+		data->width = DEF_WIDTH;
+		data->height = DEF_HEIGHT;
+		free(data->img_c);
+		init_img_c(data);
+		fill_control(data);
+		data->ren->stor.full = false;
+	}
+	else
+	{
+		data->width = POS_X * 2;
+		data->height = POS_Y * 2;
+		free(data->img_c);
+		init_img_c(data);
+		fill_control(data);
+		data->ren->stor.full = true;
+	}
+	mlx_set_window_fullscreen(data->mlx->mlx,
+		data->mlx->win, data->ren->stor.full);
+	render(data);
+}
+
+void	ctrl_manage(t_data *data)
+{
+	if (data->ren->stor.ctrl)
+	{
+		data->ren->stor.diameter = 0;
+		data->ren->stor.radius = 0;
+		data->ren->stor.height = 0;
+	}
+	data->ren->stor.ctrl = !data->ren->stor.ctrl;
+	render(data);
+}
+
+void	central_keyup(int key, void *param)
+{
+	t_data	*data;
+
+	data = (t_data *)param;
+	if (key == K_SPACE && data->ren->stor.space)
+		data->ren->stor.space = false;
+}
+
+static void	extend_keypress(t_data *data, int key)
+{
+	if (!data->ren->stor.ctrl
+		&& (key == K_KP_DIVIDE || key == K_KP_MULTIPLY))
+		z_scale(data, key);
+	if (data->ren->stor.ctrl && (key == K_KP_1 || key == K_KP_2))
+		select_data(data, key);
+	else if (data->ren->stor.ctrl
+		&& (data->ren->stor.radius || data->ren->stor.diameter
+			|| data->ren->stor.height) && (key == K_MINUS || key == K_KP_MINUS
+			|| key == K_KP_PLUS))
+		key_touch_objs_data(data, key);
+	else if (data->ren->stor.ctrl
+		&& !data->ren->stor.radius && !data->ren->stor.diameter
+		&& !data->ren->stor.height
+		&& (key == K_MINUS || key == K_KP_MINUS || key == K_KP_PLUS))
+		select_objs(data, key);
+}
+
 void	central_keypress(int key, void *param)
 {
 	t_data	*data;
@@ -191,6 +194,9 @@ void	central_keypress(int key, void *param)
 	else if (!data->ren->stor.ctrl && is_rotate(key))
 		rotate(data, key);
 	else if (!data->ren->stor.ctrl && (key == K_MINUS || key == K_KP_MINUS
+			|| key == K_KP_PLUS) && data->ren->stor.space)
+		fov(data, key);
+	else if (!data->ren->stor.ctrl && (key == K_MINUS || key == K_KP_MINUS
 			|| key == K_KP_PLUS))
 		zoom(data, key);
 	else if (key == K_F)
@@ -199,9 +205,6 @@ void	central_keypress(int key, void *param)
 		reset_sim(data);
 	else if (!data->ren->stor.ctrl && is_k_arrow(key))
 		arrow_move(data, key);
-	else if (!data->ren->stor.ctrl
-		&& (key == K_KP_DIVIDE || key == K_KP_MULTIPLY))
-		z_scale(data, key);
 	else if (key == K_O || key == K_P)//tmp
 		key_print(data, key);
 	else

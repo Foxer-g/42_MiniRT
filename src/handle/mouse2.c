@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:56:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 17:43:12 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 06:56:46 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,9 +58,6 @@ void	drag_cursor(t_data *data)
 	data->ren->offset_y += (data->ren->mouse.prev_y - data->ren->mouse.y);
 	data->ren->mouse.prev_x = data->ren->mouse.x;
 	data->ren->mouse.prev_y = data->ren->mouse.y;
-	// printf(ORANGE"===============cursor================"RESET"\n");
-	// printf(ORANGE"x = %d"RESET"\n", data->ren->mouse.x);
-	// printf(ORANGE"y = %d"RESET"\n", data->ren->mouse.x);
 	render(data);
 }
 
@@ -80,7 +77,7 @@ void	middle_rotate(t_data *data)
 
 	if ((data->ren->mouse.prev_x == data->ren->mouse.x)
 		&& (data->ren->mouse.prev_y == data->ren->mouse.y))
-			return ;
+		return ;
 	tmp_y = (data->ren->mouse.prev_y - data->ren->mouse.y);
 	if (data->ren->mouse.r_click)
 		gamma_rotate(data, tmp_y);
@@ -96,10 +93,6 @@ void	middle_rotate(t_data *data)
 		if (data->ren->beta > (2 * M_PI) || data->ren->beta < -(2 * M_PI))
 			data->ren->beta = 0.0;
 	}
-	// printf(ORANGE"===============rotate================"RESET"\n");
-	// printf(ORANGE"alpha = %f"RESET"\n", data->ren->alpha);
-	// printf(ORANGE"beta = %f"RESET"\n", data->ren->beta);
-	// printf(ORANGE"gamma = %f"RESET"\n", data->ren->gamma);
 	// if (update_camera(data))
 	render(data);
 }

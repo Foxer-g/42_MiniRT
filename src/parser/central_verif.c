@@ -6,13 +6,13 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 18:00:37 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 17:47:29 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:45:14 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-static void	offset_data(t_data *data)
+static bool	offset_data(t_data *data)
 {
 	int64_t	i;
 
@@ -26,6 +26,7 @@ static void	offset_data(t_data *data)
 		((t_plane **)(data->objs))[i]->coordinate.y -= data->cam_pos_one.y;
 		((t_plane **)(data->objs))[i]->coordinate.z -= data->cam_pos_one.z;
 	}
+	return (false);
 }
 
 bool	check_line(t_data *data)
@@ -48,7 +49,7 @@ bool	check_line(t_data *data)
 	else if (!ft_strncmp(data->p.obj[0], "cy", 3))
 		fill_cylinder(data, data->p.obj);
 	else
-		error_generic_rt(&data->p, ERR_NOT_IDENTIFIER, __func__);
+		error_generic_rt(&data->p, ERR_NOT_IDENTIFIER, __func__, NULL);
 	return (data->p.error);
 }
 
@@ -83,6 +84,8 @@ bool	check_filename(const char *filename, char *extension)
 
 	l_file = ft_strlen(filename);
 	l_ext = ft_strlen(extension);
+	if (l_file <= l_ext)
+		return (true);
 	if (!ft_strncmp(&filename[l_file - l_ext], extension, l_ext + 1))
 		return (false);
 	return (true);
@@ -99,11 +102,10 @@ bool	central_verif(t_data *data, char **av)
 		return (true);
 	if (data->p.fd >= 0)
 		close(data->p.fd);
-	if (data->p.al && data->p.c && data->p.l)
-	{
-		offset_data(data);
-		return (false);
-	}
+	if (((t_header *)data->objs - 1)->count <= 0)
+		return (error_generic(ERR_NO_OBJS, __func__, true));
+	if ((data->p.al && data->p.c && data->p.l))
+		return (offset_data(data));
 	else
 		return (error_generic(ERR_NO_PARAM, __func__, true));
 }
