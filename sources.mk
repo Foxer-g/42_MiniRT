@@ -7,8 +7,9 @@ UTILS_DIR		= src/utils/
 
 RENDER_SRCS_DIR 				= $(RENDER_DIR)
 VIEW_HANDLE_RENDER_SRCS_DIR		= $(HANDLE_DIR)view/
-OBJECt_ren_SRCS_DIR 			= $(RENDER_DIR)objects/
+OBJECT_REN_SRCS_DIR 			= $(RENDER_DIR)objects/
 VECTOR_RENDER_SRCS_DIR 			= $(RENDER_DIR)vector/
+FXAA_RENDER_SRCS_DIR			= $(RENDER_DIR)fxaa/
 PARSING_SRCS_DIR				= $(PARSER_DIR)
 FILLER_PARSE_SRCS_DIR			= $(PARSER_DIR)filler/
 UTILS_PARSING_SRCS_DIR			= $(PARSER_DIR)p_utils/
@@ -19,7 +20,8 @@ INIT_BACKFONC_UTILS_SRCS_DIR	= $(UTILS_DIR)init_free/
 
 ###########FILES###########
 MAIN_FILES 			= main.c
-RENDER_FILES		= render.c camera.c utils.c color.c fxaa.c
+RENDER_FILES		= render.c camera.c utils.c color.c
+FXAA_FILES			= fxaa.c
 DRAW_FILES			= central_draw.c
 OBJECT_FILES		= sphere.c cylinder.c plane.c
 HANDLE_FILES		= key1.c key2.c key3.c mouse1.c mouse2.c window1.c handle_manage.c
@@ -36,9 +38,10 @@ INIT_FREE_FILES		= init_1.c init_2.c free1.c
 ###########SOURCES###########
 MAIN_SOURCES				= $(addprefix $(SRC_DIR), $(MAIN_FILES))
 RENDER_SOURCES				= $(addprefix $(RENDER_SRCS_DIR), $(RENDER_FILES))
+FXAA_SOURCES				= $(addprefix $(FXAA_RENDER_SRCS_DIR), $(FXAA_FILES))
 HANDLE_SOURCES				= $(addprefix $(HANDLE_DIR), $(HANDLE_FILES))
 VIEW_SOURCES				= $(addprefix $(VIEW_HANDLE_RENDER_SRCS_DIR), $(VIEW_FILES))
-OBJECT_SOURCES				= $(addprefix $(OBJECt_ren_SRCS_DIR), $(OBJECT_FILES))
+OBJECT_SOURCES				= $(addprefix $(OBJECT_REN_SRCS_DIR), $(OBJECT_FILES))
 VECTOR_SOURCES				= $(addprefix $(VECTOR_RENDER_SRCS_DIR), $(VECTOR_FILES))
 PARSING_SOURCES 			= $(addprefix $(PARSING_SRCS_DIR), $(PARSING_FILES))
 P_UTILS_SOURCES 			= $(addprefix $(UTILS_PARSING_SRCS_DIR), $(P_UTILS_FILES))
@@ -49,6 +52,7 @@ INIT_FREE_SOURCES			= $(addprefix $(INIT_BACKFONC_UTILS_SRCS_DIR), $(INIT_FREE_F
 
 SOURCES			= $(MAIN_SOURCES) \
 					$(RENDER_SOURCES) \
+					$(FXAA_SOURCES) \
 					$(OBJECT_SOURCES) \
 					$(HANDLE_SOURCES) \
 					$(VIEW_SOURCES) \
