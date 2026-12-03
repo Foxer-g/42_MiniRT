@@ -19,7 +19,7 @@ INIT_BACKFONC_UTILS_SRCS_DIR	= $(UTILS_DIR)init_free/
 
 ###########FILES###########
 MAIN_FILES 			= main.c
-RENDER_FILES		= render.c camera.c utils.c color.c
+RENDER_FILES		= render.c camera.c utils.c color.c fxaa.c
 DRAW_FILES			= central_draw.c
 OBJECT_FILES		= sphere.c cylinder.c plane.c
 HANDLE_FILES		= key1.c key2.c key3.c mouse1.c mouse2.c window1.c handle_manage.c

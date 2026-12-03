@@ -54,4 +54,8 @@ bool	update_camera(t_data *data);
 VEC		rotate_vector(VEC vec, VEC axis, double angle);
 //==================//
 
+double	*to_luminance(t_data *scene);
+void	print_luminance(double *luminance, t_data *scene);
+//==================//
+
 #endif
