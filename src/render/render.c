@@ -102,7 +102,10 @@ bool	render(t_data *scn)
 					return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 		}
 	}
+	if (!fxaa(scn))
+		return (true);
 	if (generate_img(scn))
 		return (true);
 	return (false);
+
 }
