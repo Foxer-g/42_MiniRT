@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:47:17 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/01 16:23:55 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:01:14 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,12 @@ VEC		rotate_vector(VEC vec, VEC axis, double angle);
 bool	fxaa(t_data *scn);
 bool	get_local_contrast(double *set, int64_t y, int64_t x, t_data *scene);
 bool	get_edge(double *set, int64_t y, int64_t x, t_data *scene);
+COLOR	process_vertical(double *set, int64_t y, int64_t x, t_data *scene);
+COLOR	process_horizontal(double *set, int64_t y, int64_t x, t_data *scene);
+COLOR	render_north(double *set, int64_t y, int64_t x, t_data *scene);
+COLOR	render_south(double *set, int64_t y, int64_t x, t_data *scene);
+COLOR	render_west(double *set, int64_t y, int64_t x, t_data *scene);
+COLOR	render_east(double *set, int64_t y, int64_t x, t_data *scene);
 
 //==================//
 

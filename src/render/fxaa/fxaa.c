@@ -6,7 +6,7 @@
 /*   By: toespino <toespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 09:07:16 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/04 09:07:23 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:19:52 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ static mlx_color	update_pixel(double *set, int64_t y, int64_t x, t_data *scn)
 	if (get_local_contrast(set, y, x, scn))
 	{
 		if (get_edge(set, y, x, scn))
-			return ((mlx_color){.r = 0, .g = 0, .b = 255, .a = 255});
-		return ((mlx_color){.r = 0, .g = 255, .b = 0, .a = 255});
+			return (process_horizontal(set, y, x, scn));
+		return (process_vertical(set, y, x, scn));
 	}
 	return (scn->img_c[y * scn->width + x]);
 }
