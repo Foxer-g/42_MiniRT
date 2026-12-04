@@ -32,7 +32,9 @@ static mlx_color	update_pixel(double *set, int64_t y, int64_t x, t_data *scn)
 {
 	if (get_local_contrast(set, y, x, scn)) 
 	{
-		return ((mlx_color) {.r = 0, .g = 0, .b = 255, .a = 255});
+		if (get_edge(set, y, x, scn))
+			return ((mlx_color) {.r = 0, .g = 0, .b = 255, .a = 255});
+		return ((mlx_color) {.r = 0, .g = 255, .b = 0, .a = 255});
 	}
 	return (scn->img_c[y * scn->width + x]);
 }

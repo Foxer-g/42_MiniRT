@@ -57,6 +57,7 @@ VEC		rotate_vector(VEC vec, VEC axis, double angle);
 
 bool	fxaa(t_data *scn);
 bool	get_local_contrast(double *set, int64_t y, int64_t x, t_data *scene);
+bool	get_edge(double *set, int64_t y, int64_t x, t_data *scene);
 
 //==================//
 

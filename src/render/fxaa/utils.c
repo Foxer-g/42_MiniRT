@@ -32,6 +32,18 @@ static double	l_min(double *set)
 	return (smallest);
 }
 
+bool    get_edge(double *set, int64_t y, int64_t x, t_data *scene)
+{
+	double  edge_v;
+	double  edge_h;
+
+	edge_v = fabs(0.25 * set[(y - (y > 0)) * scene->width + (x - (x > 0))] - 0.5 * set[(y - (y > 0)) * scene->width + x] + 0.25 * set[(y - (y > 0)) * scene->width + (x + (x < scene->width - 1))]) + fabs(0.5 * set[y * scene->width + (x - (x > 0))] - set[y * scene->width + x] + 0.5 * set[y * scene->width + (x + (x < scene->width - 1))]) + fabs(0.25 * set[(y + (y < scene->height - 1)) * scene->width + (x - (x > 0))] - 0.5 * set[(y + (y < scene->height - 1)) * scene->width + x] + 0.25 * set[(y + (y < scene->height - 1)) * scene->width + (x + (x < scene->width - 1))]);
+	edge_h = fabs(0.25 * set[(y - (y > 0)) * scene->width + (x - (x > 0))] - 0.5 * set[y * scene->width + (x - (x > 0))] + 0.25 * set[(y + (y < scene->height - 1)) * scene->width + (x - (x > 0))]) + fabs(0.5 * set[(y - (y > 0)) * scene->width + x] - set[y * scene->width + x] + 0.5 * set[(y + (y < scene->height - 1)) * scene->width + x]) + fabs(0.25 * set[(y - (y > 0)) * scene->width + (x + (x < scene->width - 1))] - 0.5 * set[y * scene->width + (x + (x < scene->width - 1))] + 0.25 * set[(y + (y < scene->height - 1)) * scene->width +(x + (x < scene->width - 1))]);
+	if (edge_h >= edge_v)
+		return (true);
+	return (false);
+}
+
 bool    get_local_contrast(double *set, int64_t y, int64_t x, t_data *scene)
 {
         double  to_process[5];
