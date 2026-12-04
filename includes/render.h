@@ -49,7 +49,8 @@ VEC		vector_coordinate(VEC vec, double t);
 //===================//
 
 bool	camera_basis(t_cam *cam, VEC *forward, VEC *right, VEC *up);
-bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, VEC world_up);
+bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren);
+void	normalize_angles(t_ren *ren);
 bool	update_camera(t_data *data);
 VEC		rotate_vector(VEC vec, VEC axis, double angle);
 //==================//

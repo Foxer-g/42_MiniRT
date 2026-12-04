@@ -14,20 +14,16 @@
 
 static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene)
 {
-	t_vector	forward;
-	t_vector	right;
 	t_vector	ray;
 	double		fov;
 
-	forward = scene->camera.orient_vector;
-	right = vector_cross(forward, scene->right);
 	fov = tan(scene->camera.fov * M_PI / 360.0);
-	ray = vector_add(forward,
+	ray = vector_add(scene->forward,
 			vector_coordinate(scene->right,
 				(2.0 * (x + 0.5 + scene->ren->offset_x)
 					/ scene->width - 1.0) * fov));
 	ray = vector_add(ray,
-			vector_coordinate(right, (1.0 - 2.0
+			vector_coordinate(scene->up, (1.0 - 2.0
 					* (y + 0.5 + scene->ren->offset_y) / scene->height)
 				* fov * scene->height / scene->width));
 	return (ray);
@@ -82,15 +78,12 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene)
 
 bool	render(t_data *scn)
 {
-	t_vector	up;
 	int64_t		i;
 	int64_t		j;
 
-	up = (t_vector){0, 1, 0};
-	if (fabs(scn->camera.orient_vector.y) > 0.999)
-		up = (t_vector){0, 0, 1};
-	scn->right = vector_cross(up, scn->camera.orient_vector);
-	vector_normalize(&scn->right);
+	if (!update_camera(scn) || !camera_basis(&scn->camera,
+			&scn->forward, &scn->right, &scn->up))
+		return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 	i = -1;
 	if (!scn->ren->stor.ctrl)
 	{

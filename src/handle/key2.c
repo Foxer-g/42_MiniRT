@@ -74,13 +74,7 @@ void	rotate(t_data *data, int key)
 		data->ren->gamma -= 0.02;
 	else if (key == K_E)
 		data->ren->gamma += 0.02;
-	if (data->ren->alpha > (2 * M_PI) || data->ren->alpha < (-2 * M_PI))
-		data->ren->alpha = 0.0;
-	if (data->ren->beta > (2 * M_PI) || data->ren->beta < (-2 * M_PI))
-		data->ren->beta = 0.0;
-	if (data->ren->gamma > (2 * M_PI) || data->ren->gamma < (-2 * M_PI))
-		data->ren->gamma = 0.0;
-	// if (update_camera(data))
+	normalize_angles(data->ren);
 	render(data);
 }
 
