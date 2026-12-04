@@ -262,7 +262,9 @@ typedef struct s_data
 	t_mlx		*mlx;
 	t_ren		*ren;
 	COLOR		*img_c;
+	t_vector	forward;
 	t_vector	right;
+	t_vector	up;
 	t_vector	cam_pos_one;
 
 }	t_data;
