@@ -100,5 +100,4 @@ bool	render(t_data *scn)
 	if (generate_img(scn))
 		return (true);
 	return (false);
-
 }

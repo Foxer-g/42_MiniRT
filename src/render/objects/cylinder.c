@@ -43,7 +43,7 @@ static bool	cylinder_height(t_vector origin, t_vector ray,
 	return (fabs(projection) <= obj.height / 2.0);
 }
 
-static double	cylinder_side(t_vector origin, t_vector ray, t_cylinder obj) 
+static double	cylinder_side(t_vector origin, t_vector ray, t_cylinder obj)
 {
 	t_vector	coeff;
 	double		delta;
@@ -64,7 +64,7 @@ static double	cylinder_side(t_vector origin, t_vector ray, t_cylinder obj)
 	return (-1.0);
 }
 
-static double  cylinder_cap(t_vector origin, t_vector ray, t_cylinder obj, double side)
+static double	cylinder_cap(VEC origin, VEC ray, t_cylinder obj, double side)
 {
 	t_vector	center;
 	t_vector	hit;
@@ -75,7 +75,7 @@ static double  cylinder_cap(t_vector origin, t_vector ray, t_cylinder obj, doubl
 	if (fabs(denom) < 1e-9)
 		return (-1.0);
 	center = vector_add (obj.coordinate, vector_coordinate(obj.normal,
-			side * obj.height / 2.0));
+				side * obj.height / 2.0));
 	t = vector_dot(vector_sub(center, origin), obj.normal) / denom;
 	if (t < 0.0)
 		return (-1.0);
@@ -116,7 +116,7 @@ bool	render_cylinder(t_vector point, int32_t i, t_data *scene, COLOR *pixel)
 	cyl = ((t_cylinder **)scene->objs)[i];
 	offset = vector_sub(point, cyl->coordinate);
 	projection = vector_dot(offset, cyl->normal);
-	if (fabs(projection) > cyl->height / 2.0 - 1e-6) 
+	if (fabs(projection) > cyl->height / 2.0 - 1e-6)
 	{
 		normal = cyl->normal;
 		if (projection < 0.0)
