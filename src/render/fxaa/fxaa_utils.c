@@ -1,5 +1,16 @@
 #include "miniRT.h"
 
+mlx_color	blend_color(mlx_color a, mlx_color b, double offset)
+{
+	mlx_color	res;
+
+	res.r = a.r * (1.0 - offset) + b.r * offset;
+	res.g = a.g * (1.0 - offset) + b.g * offset;
+	res.b = a.b * (1.0 - offset) + b.b * offset;
+	res.a = a.a;
+	return (res);
+}
+
 static double	l_max(double *set)
 {
 	double	biggest;
@@ -32,44 +43,36 @@ static double	l_min(double *set)
 	return (smallest);
 }
 
-bool	get_edge(double *set, int64_t y, int64_t x, t_data *scene)
+bool	get_edge(t_fxaa *data)
 {
 	double	edge_v;
 	double	edge_h;
 
-	edge_v = fabs(0.25 * set[(y - (y > 0)) * scene->width + (x - (x > 0))] - 0.5
-			* set[(y - (y > 0)) * scene->width + x] + 0.25 * set[(y - (y > 0))
-			* scene->width + (x + (x < scene->width - 1))]) + fabs(0.5 * set[y
-			* scene->width + (x - (x > 0))] - set[y * scene->width + x] + 0.5
-			* set[y * scene->width + (x + (x < scene->width - 1))]) + fabs(0.25
-			* set[(y + (y < scene->height - 1)) * scene->width + (x - (x > 0))]
-			- 0.5 * set[(y + (y < scene->height - 1)) * scene->width + x] + 0.25
-			* set[(y + (y < scene->height - 1)) * scene->width + (x
-				+ (x < scene->width - 1))]);
-	edge_h = fabs(0.25 * set[(y - (y > 0)) * scene->width + (x - (x > 0))] - 0.5
-			* set[y * scene->width + (x - (x > 0))] + 0.25 * set[(y + (y
-					< scene->height - 1)) * scene->width + (x - (x > 0))])
-		+ fabs(0.5 * set[(y - (y > 0)) * scene->width + x] - set[y
-			* scene->width + x] + 0.5 * set[(y + (y < scene->height - 1))
-			* scene->width + x]) + fabs(0.25 * set[(y - (y > 0)) * scene->width
-			+ (x + (x < scene->width - 1))] - 0.5 * set[y * scene->width + (x
-				+ (x < scene->width - 1))] + 0.25 * set[(y + (y < scene->height
-					- 1)) * scene->width +(x + (x < scene->width - 1))]);
+	edge_v = fabs(0.25 * data->set[data->pos_nw] - 0.5 * data->set[data->pos_n]
+		+ 0.25 * data->set[data->pos_ne]) + fabs(0.5 * data->set[data->pos_w]
+		- data->set[data->pos_m] + 0.5 * data->set[data->pos_w])
+		+ fabs(0.25 * data->set[data->pos_sw] - 0.5 * data->set[data->pos_s]
+		+ 0.25 * data->set[data->pos_se]);
+	edge_h = fabs(0.25 * data->set[data->pos_nw] - 0.5 * data->set[data->pos_w]
+		+ 0.25 * data->set[data->pos_sw]) + fabs(0.5 * data->set[data->pos_n]
+		- data->set[data->pos_m] + 0.5 * data->set[data->pos_s])
+		+ fabs(0.25 * data->set[data->pos_ne] - 0.5 * data->set[data->pos_s]
+		+ 0.25 * data->set[data->pos_se]);
 	if (edge_h >= edge_v)
 		return (true);
 	return (false);
 }
 
-bool	get_local_contrast(double *set, int64_t y, int64_t x, t_data *scene)
+bool	get_local_contrast(t_fxaa *data)
 {
 	double	to_process[5];
 	double	range;
 
-	to_process[0] = set[(y - (y > 0)) * scene->width + x];
-	to_process[1] = set[y * scene->width + (x - (x > 0))];
-	to_process[2] = set[y * scene->width + x];
-	to_process[3] = set[(y + (y < scene->height - 1)) * scene->width + x];
-	to_process[4] = set[y * scene->width + (x + (x < scene->width - 1))];
+	to_process[0] = data->set[data->pos_n];
+	to_process[1] = data->set[data->pos_w];
+	to_process[2] = data->set[data->pos_m];
+	to_process[3] = data->set[data->pos_s];
+	to_process[4] = data->set[data->pos_e];
 	range = l_max(to_process) - l_min(to_process);
 	if (l_max(to_process) * 0.125 > 15.9375)
 		return (range >= l_max(to_process) * 0.125);
