@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 18:00:37 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 16:45:14 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:12:36 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ bool	check_line(t_data *data)
 	else if (!ft_strncmp(data->p.obj[0], "cy", 3))
 		fill_cylinder(data, data->p.obj);
 	else
-		error_generic_rt(&data->p, ERR_NOT_IDENTIFIER, __func__, NULL);
+		err_gen_rt(&data->p, ERR_NOT_IDENTIFIER, __func__, NULL);
 	return (data->p.error);
 }
 

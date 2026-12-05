@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 04:55:00 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/01 17:39:41 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:25:39 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ bool	vector_normalize(t_vector *vec)
 	double	norm;
 
 	norm = vector_norm(*vec);
-	if (norm < 1e-12) // pour eviter division par 0
+	if (norm < 1e-12)
 		return (false);
 	vec->x /= norm;
 	vec->y /= norm;

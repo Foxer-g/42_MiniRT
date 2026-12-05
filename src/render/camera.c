@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:43:19 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 17:38:39 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/05 14:52:09 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ bool	update_camera(t_data *data)
 // bool	camera_basis(t_cam *cam, t_vector *forward,
 // 	t_vector *right, t_vector *up)
 // {
-// 	*forward = cam->orient_vector;
+// 	*forward = cam->orient;
 // 	if (!vector_normalize(forward))
 // 		return (false);
 // 	*right = vector_cross(cam->up_vector, *forward);
@@ -41,7 +41,7 @@ bool	camera_basis(t_cam *cam, t_vector *forward,
 {
 	t_vector	reference_up;
 
-	*forward = cam->orient_vector;
+	*forward = cam->orient;
 	if (!vector_normalize(forward))
 		return (false);
 	reference_up = cam->up_vector;
@@ -84,7 +84,7 @@ bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, t_vector world_up)
 	*cam = *initial;
 	if (!vector_normalize(&world_up))
 		return (false);
-	vec[0] = initial->orient_vector;
+	vec[0] = initial->orient;
 	vec[2] = initial->up_vector;
 	if (!vector_normalize(&vec[0]))
 		return (false);
@@ -104,7 +104,7 @@ bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, t_vector world_up)
 	vec[2] = vector_cross(vec[0], vec[1]);
 	if (!vector_normalize(&vec[2]))
 		return (false);
-	cam->orient_vector = vec[0];
+	cam->orient = vec[0];
 	cam->up_vector = vec[2];
 	return (true);
 }
@@ -115,15 +115,15 @@ bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, t_vector world_up)
 //     t_vector right;
 
 // 	//yaw
-// 	cam->orient_vector = rotate_vector(cam->orient_vector, world_up, ren->beta);
+// 	cam->orient = rotate_vector(cam->orient, world_up, ren->beta);
 //     cam->up_vector = rotate_vector(cam->up_vector, world_up, ren->beta);
 // 	//pitch
-// 	right = vector_cross(cam->orient_vector, cam->up_vector);
+// 	right = vector_cross(cam->orient, cam->up_vector);
 //     vector_normalize(&right);
-//     cam->orient_vector = rotate_vector(cam->orient_vector, right, ren->alpha);
+//     cam->orient = rotate_vector(cam->orient, right, ren->alpha);
 //     cam->up_vector = rotate_vector(cam->up_vector, right, ren->alpha);
 // 	//roll
-// 	cam->up_vector = rotate_vector(cam->up_vector, cam->orient_vector, ren->gamma);
-//     vector_normalize(&cam->orient_vector);
+// 	cam->up_vector = rotate_vector(cam->up_vector, cam->orient, ren->gamma);
+//     vector_normalize(&cam->orient);
 //     vector_normalize(&cam->up_vector);
 // }

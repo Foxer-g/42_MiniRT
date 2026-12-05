@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 10:22:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 15:52:20 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:31:06 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,18 @@ regognize please try with a valid one IN "
 and the Ambient light to start a simulation IN "
 # define ERR_NO_OBJS "For the simulation to run, you must provide it with \
 these parameters and at least one object IN "
-# define ERR_RT_DEFAULT " IN "
+# define RT_DEFAULT " IN "
 
 /////RATIO/////
-# define ERR_RT_FORMAT_RATIO "Wrong format used, correct format x.x IN"
-# define ERR_RT_INVALID_RATIO "The ratio must be betwen [0.0:1.0] IN "
-# define ERR_RT_NO_RATIO "No ratio has been provided IN "
-# define ERR_RT_INCORECT_RATIO "The ratio is not in the correct format IN "
+# define RT_FORMAT_RATIO "Wrong format used, correct format x.x IN"
+# define RT_INVALID_RATIO "The ratio must be betwen [0.0:1.0] IN "
+# define RT_NO_RATIO "No ratio has been provided IN "
+# define RT_INCORECT_RATIO "The ratio is not in the correct format IN "
 
 /////DATA/////
 # define ERR_ALREADY_USE "This identifier have already been provided, \
 you must provide it one time only IN " 
-# define ERR_RT_INVALID_DATA "the format of data given by \
+# define RT_INVALID_DATA "the format of data given by \
 the identifier is incorect IN "
 
 /////COLOR/////
@@ -75,38 +75,39 @@ they must only used numerical caratere IN "
 # define ERR_FORMAT_COLOR "Wrong format used, correct format xxx,xxx,xxx IN " 
 
 /////COORD/////
-# define ERR_RT_FORMAT_COORD "Wrong format used, correct format xxx,xxx,xxx "
-# define ERR_RT_INCORECT_COORD "The coordonate are not \
+# define RT_FORMAT_COORD "Wrong format used, correct format xxx,xxx,xxx "
+# define RT_INCORECT_COORD "The coordonate are not \
 in the correct format IN "
-# define ERR_RT_VOID_COORD "No coordinnate as been provided IN "
+# define RT_VOID_COORD "No coordinnate as been provided IN "
 
 /////FOV/////
-# define ERR_RT_INVALID_FOV "The fov must be provide only with \
+# define RT_INVALID_FOV "The fov must be provide only with \
 numerical value betwen [0:180] IN"
-# define ERR_RT_INCORECT_FOV "The fov must be betwen [0:180] IN"
-# define ERR_RT_FORMAT_FOV "Wrong format used, correct format x.x IN"
+# define RT_INCORECT_FOV "The fov must be betwen [0:180] IN"
+# define RT_FORMAT_FOV "Wrong format used, correct format x.x IN"
 
 /////VECTOR/////
-# define ERR_RT_INCORECT_VECTOR "A vector is not in the correct format IN "
-# define ERR_RT_VOID_VECTOR "No vector as been provided IN "
-# define ERR_RT_FORMAT_VECTOR "Wrong format used, correct format x.x,x.x,x.x IN "
-# define ERR_RT_INVALID_ORIENT "The orientation must be betwen [-1.0:1.0] IN "
-# define ERR_RT_NULL_VECTOR "Null vector is not permit IN "
-# define ERR_RT_PRECISION_VECTOR "Precision error IN "
+# define RT_INCORECT_VECTOR "A vector is not in the correct format IN "
+# define RT_VOID_VECTOR "No vector as been provided IN "
+# define RT_FORMAT_VECTOR "Wrong format used, correct format x.x,x.x,x.x IN "
+# define RT_INVALID_ORIENT "The orientation must be betwen [-1.0:1.0] IN "
+# define RT_NULL_VECTOR "Null vector is not permit IN "
 
 /////DOUBLE/////
-# define ERR_RT_VOID_DOUBLE "No double as been provided IN "
-# define ERR_RT_INCORECT_DOUBLE "A double is not in the correct format IN "
-# define ERR_RT_FORMAT_DOUBLE "Wrong format used, correct format x.x IN "
-# define ERR_RT_OBJS_VALUE "Value in objects must be superior to 0 IN "
-
+# define RT_VOID_DOUBLE "No double as been provided IN "
+# define RT_INCORECT_DOUBLE "A double is not in the correct format IN "
+# define RT_FORMAT_DOUBLE "Wrong format used, correct format x.x IN "
+# define RT_INFINITY "Infinite value is not allowed IN "
+# define RT_NAN "Nan value is not allowed IN "
+# define RT_UNDERFLOW "Underflow is not allowed IN "
+# define RT_OBJS_VALUE "Value in objects must be superior to 0 IN "
 
 /////BRIGHTNESS/////
-# define ERR_RT_VOID_BRIGHTNESS "No brightness as been provided IN "
-# define ERR_RT_INVALID_BRIGHTNESS "The brightness is not in \
+# define RT_VOID_BRI "No brightness as been provided IN "
+# define RT_INVALID_BRI "The brightness is not in \
 the correct format IN "
-# define ERR_RT_INCORECT_BRIGHTNESS "The brightness must be betwen [0:1] IN "
-# define ERR_RT_FORMAT_BRIGHTNESS "Wrong format used, correct format x.x IN "
+# define RT_INCORECT_BRI "The brightness must be betwen [0:1] IN "
+# define RT_FORMAT_BRI "Wrong format used, correct format x.x IN "
 
 /////RENDER/////
 # define ERR_REN_GEN_IMG "an error as happen IN "
@@ -123,8 +124,6 @@ the correct format IN "
 # define POS_X 960//screen_center_x
 # define POS_Y 540//screen_center_y
 
-// # define DEFAULT_ALPHA 0.5235987756
-// # define DEFAULT_BETA 0.32
 # define DEFAULT_ALPHA 0.0
 # define DEFAULT_BETA 0.0
 # define DEFAULT_GAMMA 0.0
