@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 09:21:47 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:59:09 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@ static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene)
 	fov = tan(scene->camera.fov * M_PI / 360.0);
 	ray = vector_add(scene->forward,
 			vector_coordinate(scene->right,
-				(2.0 * (x + 0.5 + scene->ren->offset_x)
+				(2.0 * (x + 0.5)
 					/ scene->width - 1.0) * fov));
 	ray = vector_add(ray,
 			vector_coordinate(scene->up, (1.0 - 2.0
-					* (y + 0.5 + scene->ren->offset_y) / scene->height)
+					* (y + 0.5) / scene->height)
 				* fov * scene->height / scene->width));
 	return (ray);
 }
