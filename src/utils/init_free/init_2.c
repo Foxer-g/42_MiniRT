@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:32:56 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/26 17:30:45 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:21:46 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ void	fill_control(t_data *data)
 	data->ren->control.ob_w = data->width / 30;
 	data->ren->control.in_h = data->height - data->ren->control.p_h;
 	data->ren->control.in_w = data->width - data->width / 16;
+	data->ren->control.pam_h = 20;
+	data->ren->control.pam_w = data->width / 30;
 	data->ren->control.sp = data->width / 12;
 	data->ren->control.i_value = 0;
 }

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/05 16:33:17 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:01:22 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ typedef struct s_control
 	uint32_t	ob_w;
 	uint32_t	in_h;
 	uint32_t	in_w;
+	uint32_t	pam_h;
+	uint32_t	pam_w;
 
 	int32_t		i_value;
 }	t_control;
@@ -43,6 +45,7 @@ typedef struct s_bool_storage
 	bool	radius;
 	bool	height;
 	bool	diameter;
+	bool	param;
 	bool	ctrl;
 	bool	full;
 }	t_bool_storage;
@@ -62,12 +65,12 @@ typedef struct s_ren
 {
 	double			offset_x;
 	double			offset_y;
-	// double			scale;
 	double			alpha;
 	double			beta;
 	double			gamma;
 
 	int32_t			s_index;
+	int32_t			p_index;
 
 	t_bool_storage	stor;
 	t_mouse			mouse;
@@ -105,9 +108,9 @@ typedef struct s_vector
 // @doc t_plane
 // @kind type
 // @desc Plane representation in an environement.
-// @field type: char *, Object indentification field.
+// @field type: uint8_t, Object indentification field.
 // @field coordinate: [[t_vector]], Coordinates of a point in the plane.
-// @field color: [[mlx_color]], Plane color.
+// @field color: mlx_color, Plane color.
 // @field normal: [[t_vector]], Plane normal vector.
 typedef struct s_plane
 {
@@ -120,9 +123,9 @@ typedef struct s_plane
 // @doc t_sphere
 // @kind type
 // @desc Sphere representation in an environement.
-// @field type: char *, Object indentification field.
+// @field type: uint8_t, Object indentification field.
 // @field coordinate: [[t_vector]], Sphere center coordinates.
-// @field color: [[mlx_color]], Sphere color.
+// @field color: mlx_color, Sphere color.
 // @field radius: double, Sphere radius.
 typedef struct s_sphere
 {
@@ -135,9 +138,9 @@ typedef struct s_sphere
 // @doc t_cylinder
 // @kind type
 // @desc Cylinder representation in an environement.
-// @field type: char *, Object indentification field.
+// @field type: uint8_t, Object indentification field.
 // @field coordinate: [[t_vector]], Cylinder center coordinates.
-// @field color: [[mlx_color]], Cylinder color.
+// @field color: mlx_color, Cylinder color.
 // @field normal: [[t_vector]], Cylinder normal vector.
 // @field height: double, Cylinder height.
 // @field diameter: double, Cylinder diameter.
@@ -156,24 +159,24 @@ typedef struct s_cylinder
 // @kind type
 // @desc Sketchy light representation.
 // @field coordinate: [[t_vector]], Light coordinates.
-// @field color: [[mlx_color]], Light color.
+// @field color: mlx_color, Light color.
 // @field brightness: double, Light brightness.
 typedef struct s_light
 {
-	t_vector		coordinate;
-	COLOR			color;
-	double			brightness;
+	t_vector	coordinate;
+	COLOR		color;
+	double		brightness;
 }	t_light;
 
 // @doc t_amb
 // @kind type
 // @desc Sketchy ambient light representation.
-// @field color: [[mlx_color]], Ambient light color.
+// @field color: mlx_color, Ambient light color.
 // @field brightness: double, Ambient light brightness.
 typedef struct s_amb
 {
-	COLOR		color;
-	double		brightness;
+	COLOR	color;
+	double	brightness;
 }	t_amb;
 
 // @doc t_parse
@@ -247,7 +250,7 @@ typedef enum s_type_test
 // @kind type
 // @desc Scene representation in a struct, isn't it beatiful ?
 // @field objs: void *, Scene objects array.
-// @field lights: [[t_light]] *, Scene lights array.
+// @field lights: [[t_light]], Scene lights array.
 // @field ambient: [[t_amb]], Ambient light specifications.
 // @field fov: int32_t, Fov value for the camera in degres.
 // @field height: int32_t, Window height in pixels.
@@ -269,7 +272,9 @@ typedef struct s_data
 	t_mlx		*mlx;
 	t_ren		*ren;
 	COLOR		*img_c;
+	t_vector	forward;
 	t_vector	right;
+	t_vector	up;
 	t_vector	cam_pos_one;
 
 }	t_data;

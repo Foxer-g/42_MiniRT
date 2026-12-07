@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/05 14:52:09 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:20:19 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,16 @@
 
 static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene)
 {
-	t_vector	forward;
-	t_vector	right;
 	t_vector	ray;
 	double		fov;
 
-	forward = scene->camera.orient;
-	right = vector_cross(forward, scene->right);
 	fov = tan(scene->camera.fov * M_PI / 360.0);
-	ray = vector_add(forward,
+	ray = vector_add(scene->forward,
 			vector_coordinate(scene->right,
 				(2.0 * (x + 0.5 + scene->ren->offset_x)
 					/ scene->width - 1.0) * fov));
 	ray = vector_add(ray,
-			vector_coordinate(right, (1.0 - 2.0
+			vector_coordinate(scene->up, (1.0 - 2.0
 					* (y + 0.5 + scene->ren->offset_y) / scene->height)
 				* fov * scene->height / scene->width));
 	return (ray);
@@ -43,14 +39,14 @@ COLOR	render_point(VEC point, t_data *scene, uint64_t index, VEC normal)
 	return (res);
 }
 
-static bool	process_pixel(t_vector point, int32_t index, t_data *scene,
-		mlx_color *pixel)
+static bool	process_pixel(t_vector point, int64_t index, t_data *scene,
+	COLOR *pixel)
 {
-	if (((t_plane **)(scene->objs))[index]->type == OBJ_SPHERE)
+	if (((t_plane *)((void **)scene->objs)[index])->type == OBJ_SPHERE)
 		return (render_sphere(point, index, scene, pixel));
-	else if (((t_plane **)(scene->objs))[index]->type == OBJ_CYLINDER)
+	else if (((t_plane *)((void **)scene->objs)[index])->type == OBJ_CYLINDER)
 		return (render_cylinder(point, index, scene, pixel));
-	else if (((t_plane **)(scene->objs))[index]->type == OBJ_PLANE)
+	else if (((t_plane *)((void **)scene->objs)[index])->type == OBJ_PLANE)
 		return (render_plane(point, index, scene, pixel));
 	return (false);
 }
@@ -80,29 +76,26 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene)
 	return (true);
 }
 
-bool	render(t_data *data)
+bool	render(t_data *scn)
 {
-	t_vector	up;
 	int64_t		i;
 	int64_t		j;
 
-	up = (t_vector){0, 1, 0};
-	if (fabs(data->camera.orient.y) > 0.999)
-		up = (t_vector){0, 0, 1};
-	data->right = vector_cross(up, data->camera.orient);
-	vector_normalize(&data->right);
+	if (!update_camera(scn) || !camera_basis(&scn->camera,
+			&scn->forward, &scn->right, &scn->up))
+		return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 	i = -1;
-	if (!data->ren->stor.ctrl)
+	if (1)//!scn->ren->stor.ctrl)
 	{
-		while (++i < data->height)
+		while (++i < scn->height)
 		{
 			j = -1;
-			while (++j < data->width)
-				if (!calculate_pixel(j, i, i * data->width + j, data))
+			while (++j < scn->width)
+				if (!calculate_pixel(j, i, i * scn->width + j, scn))
 					return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 		}
 	}
-	if (generate_img(data))
+	if (generate_img(scn))
 		return (true);
 	return (false);
 }

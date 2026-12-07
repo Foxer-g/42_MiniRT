@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 18:00:37 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/04 09:12:36 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:58:12 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ bool	central_verif(t_data *data, char **av)
 		return (true);
 	if (data->p.fd >= 0)
 		close(data->p.fd);
-	if (((t_header *)data->objs - 1)->count <= 0)
+	if (data->nb_objs <= 0)
 		return (error_generic(ERR_NO_OBJS, __func__, true));
 	if ((data->p.al && data->p.c && data->p.l))
 		return (offset_data(data));

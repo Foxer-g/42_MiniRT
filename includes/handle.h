@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 18:10:41 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 08:38:47 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:55:51 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,16 +40,24 @@ void	mouse_touch_objs_data(t_data *data, int key);
 void	key_touch_objs_data(t_data *data, int key);
 
 void	view_object(t_data *data, t_control *control, void **objs);
+void	view_param(t_data *data, t_control *c);
+void	view_amblight(t_data *data, uint32_t w, uint32_t h);
+void	view_cam(t_data *data, uint32_t w, uint32_t h);
+void	view_light(t_data *data, uint32_t w, uint32_t h);
 void	view_info(t_data *data, t_control *control);
 void	view_coordinate(t_data *data, t_vector vec, uint32_t w, uint32_t h);
+void	pam_view_coordinate(t_data *data,
+			t_vector vec, uint32_t w, uint32_t h);
 void	view_color(t_data *data, mlx_color color, uint32_t w, uint32_t h);
+void	pam_view_color(t_data *data, mlx_color color, uint32_t w, uint32_t h);
 void	view_normal(t_data *data, t_vector vec, uint32_t w, uint32_t h);
+void	pam_view_normal(t_data *data, t_vector vec, uint32_t w, uint32_t h);
 void	view_plane(t_data *data, void **objs, uint32_t w, uint32_t h);
 void	view_sphere(t_data *data, void **objs, uint32_t w, uint32_t h);
 void	view_cylinder(t_data *data, void **objs, uint32_t w, uint32_t h);
 void	view_double_value(t_data *data, char *msg, uint32_t w, uint32_t h);
+void	pam_view_double_value(t_data *data, char *msg, uint32_t w, uint32_t h);
 void	view_int_value(t_data *data, char *msg, uint32_t w, uint32_t h);
-void	view_vector(t_data *data, t_vector vec, uint32_t w, uint32_t h);
 void	put_info(t_data *data, char *str, uint32_t w, uint32_t h);
 
 void	generate_control(t_data *data);

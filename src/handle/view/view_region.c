@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   view_1.c                                           :+:      :+:    :+:   */
+/*   view_region.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 09:39:35 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 19:04:24 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:36:15 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,4 +63,15 @@ void	view_info(t_data *data, t_control *c)
 	put_info(data, "Image :", c->in_w - (2 * c->sp), 2 * c->p_h);
 	put_info_value(data, FPS, c->in_w, 3 * c->p_h);
 	put_info(data, "FPS max :", c->in_w - (2 * c->sp), 3 * c->p_h);
+}
+
+void	view_param(t_data *data, t_control *c)
+{
+	c->level = 0;
+	if (data->ren->p_index == 0)
+		view_amblight(data, c->pam_w, c->pam_h);
+	else if (data->ren->p_index == 1)
+		view_light(data, c->pam_w, c->pam_h);
+	else if (data->ren->p_index == 2)
+		view_cam(data, c->pam_w, c->pam_h);
 }

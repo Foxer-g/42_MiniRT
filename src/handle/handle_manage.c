@@ -6,11 +6,30 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:59:15 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 12:44:12 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:10:32 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
+
+// void	select_objs(t_data *data, int64_t key)
+// {
+// 	if (key == M_SCROLL_DOWN || key == K_KP_PLUS)
+// 	{
+// 		if (data->ren->s_index >= data->nb_objs - 1)
+// 			data->ren->s_index = 0;
+// 		else
+// 			data->ren->s_index++;
+// 	}
+// 	else if (key == M_SCROLL_UP || key == K_MINUS || key == K_KP_MINUS)
+// 	{
+// 		if (data->ren->s_index <= 0)
+// 			data->ren->s_index = data->nb_objs -1;
+// 		else
+// 			data->ren->s_index--;
+// 	}
+// 	render(data);
+// }
 
 void	select_objs(t_data *data, int64_t key)
 {
@@ -44,8 +63,6 @@ void	get_hook(t_data *data)
 {
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
 		MLX_KEYDOWN, central_keypress, data);
-	// mlx_on_event(data->mlx->mlx, data->mlx->win,
-	// 	MLX_KEYUP, central_keyup, data);
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
 		MLX_WINDOW_EVENT, central_window, data);
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
@@ -61,9 +78,10 @@ void	generate_control(t_data *data)
 	void		**objs;
 
 	objs = (void **)data->objs;
-	data->ren->control.d_value = 0;
+	data->ren->control.d_value = 0.0;
 	data->ren->control.i_value = 0;
 	view_object(data, &data->ren->control, objs);
+	view_param(data, &data->ren->control);
 	view_info(data, &data->ren->control);
 }
 

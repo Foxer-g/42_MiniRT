@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 16:11:01 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 14:42:14 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:45:48 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,7 @@
 bool	is_k_arrow(int64_t key)
 {
 	return (key == K_RIGHT || key == K_LEFT || key == K_UP
-		|| key == K_DOWN || key == K_KP_4 || key == K_KP_5
-		|| key == K_KP_6 || key == K_KP_8);
+		|| key == K_DOWN || key == K_KP_DIVIDE || key == K_KP_MULTIPLY);
 }
 
 bool	is_rotate(int64_t key)

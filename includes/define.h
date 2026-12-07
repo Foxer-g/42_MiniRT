@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 10:22:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/05 16:31:06 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:27:48 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ numerical value betwen [0:180] IN"
 # define RT_VOID_VECTOR "No vector as been provided IN "
 # define RT_FORMAT_VECTOR "Wrong format used, correct format x.x,x.x,x.x IN "
 # define RT_INVALID_ORIENT "The orientation must be betwen [-1.0:1.0] IN "
+# define RT_UNORMALIZE_VECTOR "A vector is not normalize IN "
 # define RT_NULL_VECTOR "Null vector is not permit IN "
 
 /////DOUBLE/////

@@ -6,26 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:56:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 09:31:21 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:53:08 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
-
-// void	zoom_mouse(t_data *data, t_ren *r, int key)
-// {
-// 	double	factor;
-
-// 	factor = FACTOR;
-// 	if (key == M_SCROLL_DOWN)
-// 		factor = -factor;
-// 	r->offset_x = r->mouse.x - (r->mouse.x - r->offset_x)
-// 		* ((r->scale * exp(factor)) / r->scale);
-// 	r->offset_y = r->mouse.y - (r->mouse.y - r->offset_y)
-// 		* ((r->scale * exp(factor)) / r->scale);
-// 	r->scale *= exp(factor);
-// 	render(data);
-// }
 
 void	drag_cursor(t_data *data)
 {
@@ -37,6 +22,13 @@ void	drag_cursor(t_data *data)
 	data->ren->mouse.prev_x = data->ren->mouse.x;
 	data->ren->mouse.prev_y = data->ren->mouse.y;
 	render(data);
+}
+
+static	void	mouse_touch_objs_data_extend(t_data *data, int key)
+{
+	(void)data;
+	(void)key;
+	return ;
 }
 
 void	mouse_touch_objs_data(t_data *data, int key)
@@ -58,16 +50,8 @@ void	mouse_touch_objs_data(t_data *data, int key)
 		else if (!data->ren->stor.radius && !data->ren->stor.height)
 			((t_cylinder *)objs[data->ren->s_index])->diameter *= exp(factor);
 	}
+	mouse_touch_objs_data_extend(data, key);
 	render(data);
-}
-
-static void	gamma_rotate(t_data *data, double tmp_y)
-{
-	data->ren->gamma -= (tmp_y * 0.0025);
-	data->ren->mouse.prev_x = data->ren->mouse.x;
-	data->ren->mouse.prev_y = data->ren->mouse.y;
-	if (data->ren->gamma > (2 * M_PI) || data->ren->gamma < -(2 * M_PI))
-		data->ren->gamma = 0.0;
 }
 
 void	middle_rotate(t_data *data)
@@ -78,21 +62,17 @@ void	middle_rotate(t_data *data)
 	if ((data->ren->mouse.prev_x == data->ren->mouse.x)
 		&& (data->ren->mouse.prev_y == data->ren->mouse.y))
 		return ;
+	tmp_x = (data->ren->mouse.prev_x - data->ren->mouse.x);
 	tmp_y = (data->ren->mouse.prev_y - data->ren->mouse.y);
 	if (data->ren->mouse.r_click)
-		gamma_rotate(data, tmp_y);
+		data->ren->gamma -= (tmp_x * 0.0025);
 	else
 	{
-		tmp_x = (data->ren->mouse.prev_x - data->ren->mouse.x);
-		data->ren->alpha += (tmp_x * 0.0025);
-		data->ren->beta -= (tmp_y * 0.0025);
-		data->ren->mouse.prev_x = data->ren->mouse.x;
-		data->ren->mouse.prev_y = data->ren->mouse.y;
-		if (data->ren->alpha > (2 * M_PI) || data->ren->alpha < -(2 * M_PI))
-			data->ren->alpha = 0.0;
-		if (data->ren->beta > (2 * M_PI) || data->ren->beta < -(2 * M_PI))
-			data->ren->beta = 0.0;
+		data->ren->beta -= (tmp_x * 0.0025);
+		data->ren->alpha += (tmp_y * 0.0025);
 	}
-	// if (update_camera(data))
+	data->ren->mouse.prev_x = data->ren->mouse.x;
+	data->ren->mouse.prev_y = data->ren->mouse.y;
+	normalize_angles(data->ren);
 	render(data);
 }

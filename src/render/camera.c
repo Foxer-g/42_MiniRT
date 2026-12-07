@@ -6,55 +6,31 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:43:19 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/05 14:52:09 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:17:42 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-bool	update_camera(t_data *data)
-{
-	data->camera = data->initial_camera;
-	return (camera_rotate(&data->camera, &data->initial_camera,
-			data->ren, data->right));
-}
-
-// bool	camera_basis(t_cam *cam, t_vector *forward,
-// 	t_vector *right, t_vector *up)
-// {
-// 	*forward = cam->orient;
-// 	if (!vector_normalize(forward))
-// 		return (false);
-// 	*right = vector_cross(cam->up_vector, *forward);
-// 	//*right = vector_cross(*forward, cam->up_vector); //version inverser
-// 	if (!vector_normalize(right))
-// 		return (false);
-// 	*up = vector_cross(*forward, *right);
-// 	//*up = vector_cross(right, *forward); //version inverser
-// 	if (!vector_normalize(up))
-// 		return (false);
-// 	return (true);
-// }
-
+/*
+** Camera basis: forward (view direction), right and up, all unit length.
+** When the camera looks (almost) straight along its reference up vector,
+** (0, 0, 1) is used instead so the basis never degenerates.
+*/
 bool	camera_basis(t_cam *cam, t_vector *forward,
 	t_vector *right, t_vector *up)
 {
 	t_vector	reference_up;
 
 	*forward = cam->orient;
-	if (!vector_normalize(forward))
-		return (false);
 	reference_up = cam->up_vector;
-	if (!vector_normalize(&reference_up))
+	if (!vector_normalize(forward) || !vector_normalize(&reference_up))
 		return (false);
+	if (fabs(vector_dot(reference_up, *forward)) > 0.999)
+		reference_up = (t_vector){0, 0, 1};
 	*right = vector_cross(reference_up, *forward);
 	if (!vector_normalize(right))
-	{
-		reference_up = (t_vector){0, 0, 1};
-		*right = vector_cross(reference_up, *forward);
-		if (!vector_normalize(right))
-			return (false);
-	}
+		return (false);
 	*up = vector_cross(*forward, *right);
 	return (vector_normalize(up));
 }
@@ -77,53 +53,52 @@ t_vector	rotate_vector(t_vector vec, t_vector axis, double angle)
 	return (result);
 }
 
-bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, t_vector world_up)
+/*
+** Yaw (beta) turns around the world vertical, pitch (alpha) around the
+** camera right axis. Positive beta looks right, positive alpha looks up.
+*/
+static void	look_around(t_vector *forward, t_vector *right, t_ren *ren)
 {
-	t_vector	vec[3]; //0 = forward, 1 = right, 2 = up
+	t_vector	world_up;
 
-	*cam = *initial;
-	if (!vector_normalize(&world_up))
+	world_up = (t_vector){0, 1, 0};
+	*forward = rotate_vector(*forward, world_up, ren->beta);
+	*right = rotate_vector(*right, world_up, ren->beta);
+	*forward = rotate_vector(*forward, *right, -ren->alpha);
+}
+
+/*
+** The camera is always rebuilt from the orientation read in the scene file:
+** yaw, then pitch, then roll (gamma) around the final view direction.
+** Positive gamma rolls the camera clockwise. Only orient_vector and
+** up_vector are written, so the position and the fov are left untouched.
+*/
+bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren)
+{
+	t_vector	forward;
+	t_vector	right;
+	t_vector	up;
+
+	if (!camera_basis(initial, &forward, &right, &up))
 		return (false);
-	vec[0] = initial->orient;
-	vec[2] = initial->up_vector;
-	if (!vector_normalize(&vec[0]))
+	look_around(&forward, &right, ren);
+	up = vector_cross(forward, right);
+	up = rotate_vector(up, forward, -ren->gamma);
+	if (!vector_normalize(&forward) || !vector_normalize(&up))
 		return (false);
-	vec[0] = rotate_vector(vec[0], world_up, ren->beta);
-	vec[2] = rotate_vector(vec[2], world_up, ren->beta);
-	vec[1] = vector_cross(vec[2], vec[0]);
-	if (!vector_normalize(&vec[1]))
-		return (false);
-	vec[0] = rotate_vector(vec[0], vec[1], ren->alpha);
-	vec[2] = rotate_vector(vec[2], vec[1], ren->alpha);
-	vec[2] = rotate_vector(vec[2], vec[0], ren->gamma);
-	if (!vector_normalize(&vec[0]))
-		return (false);
-	vec[2] = vector_cross(vec[2], vec[0]);
-	if (!vector_normalize(&vec[1]))
-		return (false);
-	vec[2] = vector_cross(vec[0], vec[1]);
-	if (!vector_normalize(&vec[2]))
-		return (false);
-	cam->orient = vec[0];
-	cam->up_vector = vec[2];
+	cam->orient = forward;
+	cam->up_vector = up;
 	return (true);
 }
 
-// scene->camera = scene->initial_camera;
-// void	camera_rotate(t_cam *cam, t_ren *ren, t_vector world_up)
-// {
-//     t_vector right;
+bool	update_camera(t_data *data)
+{
+	return (camera_rotate(&data->camera, &data->initial_camera, data->ren));
+}
 
-// 	//yaw
-// 	cam->orient = rotate_vector(cam->orient, world_up, ren->beta);
-//     cam->up_vector = rotate_vector(cam->up_vector, world_up, ren->beta);
-// 	//pitch
-// 	right = vector_cross(cam->orient, cam->up_vector);
-//     vector_normalize(&right);
-//     cam->orient = rotate_vector(cam->orient, right, ren->alpha);
-//     cam->up_vector = rotate_vector(cam->up_vector, right, ren->alpha);
-// 	//roll
-// 	cam->up_vector = rotate_vector(cam->up_vector, cam->orient, ren->gamma);
-//     vector_normalize(&cam->orient);
-//     vector_normalize(&cam->up_vector);
-// }
+void	normalize_angles(t_ren *ren)
+{
+	ren->alpha = fmod(ren->alpha, 2.0 * M_PI);
+	ren->beta = fmod(ren->beta, 2.0 * M_PI);
+	ren->gamma = fmod(ren->gamma, 2.0 * M_PI);
+}

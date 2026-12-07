@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 09:55:23 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/03 15:26:58 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:22:33 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static bool	cylinder_height(t_vector origin, t_vector ray,
 	return (fabs(projection) <= obj.height / 2.0);
 }
 
-static double	cylinder_side(t_vector origin, t_vector ray, t_cylinder obj)
+static double	cylinder_side(t_vector origin, t_vector ray, t_cylinder obj) 
 {
 	t_vector	coeff;
 	double		delta;
@@ -76,7 +76,7 @@ static double	cylinder_cap(t_vector origin, t_vector ray,
 	if (fabs(denom) < 1e-9)
 		return (-1.0);
 	center = vector_add (obj.coordinate, vector_coordinate(obj.normal,
-				side * obj.height / 2.0));
+			side * obj.height / 2.0));
 	t = vector_dot(vector_sub(center, origin), obj.normal) / denom;
 	if (t < 0.0)
 		return (-1.0);
