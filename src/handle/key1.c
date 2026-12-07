@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 11:52:38 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 17:40:05 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/05 14:52:09 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,9 +66,9 @@ static void	print_param(t_data *scene)//tmp
 	printf(ORANGE"coord_x = %f"RESET"\n", scene->camera.coordinate.x);
 	printf(ORANGE"coord_y = %f"RESET"\n", scene->camera.coordinate.y);
 	printf(ORANGE"coord_z = %f"RESET"\n", scene->camera.coordinate.z);
-	printf(ORANGE"orient_x = %f"RESET"\n", scene->camera.orient_vector.x);
-	printf(ORANGE"orient_y = %f"RESET"\n", scene->camera.orient_vector.y);
-	printf(ORANGE"orient_z = %f"RESET"\n", scene->camera.orient_vector.z);
+	printf(ORANGE"orient_x = %f"RESET"\n", scene->camera.orient.x);
+	printf(ORANGE"orient_y = %f"RESET"\n", scene->camera.orient.y);
+	printf(ORANGE"orient_z = %f"RESET"\n", scene->camera.orient.z);
 	printf(ORANGE"fov = %d"RESET"\n", scene->camera.fov);
 	printf("%s-----%sLIGHT%s-----%s\n", D_RED, ORANGE, D_RED, RESET);
 	printf(ORANGE"coord_x = %f"RESET"\n", scene->lights.coordinate.x);
@@ -152,33 +152,46 @@ void	ctrl_manage(t_data *data)
 	render(data);
 }
 
-void	central_keyup(int key, void *param)
-{
-	t_data	*data;
-
-	data = (t_data *)param;
-	if (key == K_SPACE && data->ren->stor.space)
-		data->ren->stor.space = false;
-}
-
 static void	extend_keypress(t_data *data, int key)
 {
-	if (!data->ren->stor.ctrl
-		&& (key == K_KP_DIVIDE || key == K_KP_MULTIPLY))
-		z_scale(data, key);
-	if (data->ren->stor.ctrl && (key == K_KP_1 || key == K_KP_2))
+	t_bool_storage	*s;
+
+	s = &data->ren->stor;
+	if (s->ctrl && (key == K_KP_1 || key == K_KP_2))
 		select_data(data, key);
-	else if (data->ren->stor.ctrl
-		&& (data->ren->stor.radius || data->ren->stor.diameter
-			|| data->ren->stor.height) && (key == K_MINUS || key == K_KP_MINUS
-			|| key == K_KP_PLUS))
+	else if (s->ctrl && (s->radius || s->diameter || s->height)
+		&& (key == K_MINUS || key == K_KP_MINUS || key == K_KP_PLUS))
 		key_touch_objs_data(data, key);
-	else if (data->ren->stor.ctrl
-		&& !data->ren->stor.radius && !data->ren->stor.diameter
-		&& !data->ren->stor.height
+	else if (s->ctrl && !s->radius && !s->diameter && !s->height
 		&& (key == K_MINUS || key == K_KP_MINUS || key == K_KP_PLUS))
 		select_objs(data, key);
 }
+
+// void	central_keypress(int key, void *param)
+// {
+// 	t_data	*data;
+
+// 	data = (t_data *)param;
+// 	if (key == K_ESCAPE)
+// 		mlx_loop_end(data->mlx->mlx);
+// 	else if (key == K_LCTRL)
+// 		ctrl_manage(data);
+// 	else if (!data->ren->stor.ctrl && is_rotate(key))
+// 		rotate(data, key);
+// 	else if (!data->ren->stor.ctrl && (key == K_MINUS
+// 			|| key == K_KP_MINUS || key == K_KP_PLUS))
+// 		zoom(data, key);
+// 	else if (key == K_F)
+// 		full_screen(data);
+// 	else if (!data->ren->stor.ctrl && (key == K_KP_0 || key == K_R))
+// 		reset_sim(data);
+// 	else if (!data->ren->stor.ctrl && is_k_arrow(key))
+// 		arrow_move(data, key);
+// 	else if (key == K_O || key == K_P)//tmp
+// 		key_print(data, key);
+// 	else
+// 		extend_keypress(data, key);
+// }
 
 void	central_keypress(int key, void *param)
 {
@@ -189,21 +202,15 @@ void	central_keypress(int key, void *param)
 		mlx_loop_end(data->mlx->mlx);
 	else if (key == K_LCTRL)
 		ctrl_manage(data);
-	else if (!data->ren->stor.space && !data->ren->stor.ctrl && key == K_SPACE)
-		data->ren->stor.space = true;
-	else if (!data->ren->stor.ctrl && is_rotate(key))
+	else if (is_rotate(key))
 		rotate(data, key);
-	else if (!data->ren->stor.ctrl && (key == K_MINUS || key == K_KP_MINUS
-			|| key == K_KP_PLUS) && data->ren->stor.space)
-		fov(data, key);
-	else if (!data->ren->stor.ctrl && (key == K_MINUS || key == K_KP_MINUS
-			|| key == K_KP_PLUS))
+	else if ((key == K_MINUS || key == K_KP_MINUS || key == K_KP_PLUS))
 		zoom(data, key);
 	else if (key == K_F)
 		full_screen(data);
 	else if (!data->ren->stor.ctrl && (key == K_KP_0 || key == K_R))
 		reset_sim(data);
-	else if (!data->ren->stor.ctrl && is_k_arrow(key))
+	else if (is_k_arrow(key))
 		arrow_move(data, key);
 	else if (key == K_O || key == K_P)//tmp
 		key_print(data, key);

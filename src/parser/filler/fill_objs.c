@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 09:33:34 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 15:14:56 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:12:36 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ void	fill_sphere(t_data *data, char **obj)
 
 	if (nb_arg(obj) != 4)
 	{
-		error_generic_rt(&data->p, ERR_RT_INVALID_DATA, __func__, NULL);
+		err_gen_rt(&data->p, RT_INVALID_DATA, __func__, NULL);
 		return ;
 	}
 	sphere.type = OBJ_SPHERE;
-	if (valid_vector(data, &sphere.coordinate, obj[1], false))
+	if (valid_vector(data, &sphere.coordinate, obj[1], TEST_DEFAULT))
 		return ;
-	if (valid_double(data, &sphere.radius, obj[2], 2))
+	if (valid_double(data, &sphere.radius, obj[2], TEST_RADIUS))
 		return ;
 	if (valid_color(data, &sphere.color, obj[3]))
 		return ;
@@ -39,7 +39,7 @@ void	fill_plane(t_data *data, char **obj)
 
 	if (nb_arg(obj) != 4)
 	{
-		error_generic_rt(&data->p, ERR_RT_INVALID_DATA, __func__, NULL);
+		err_gen_rt(&data->p, RT_INVALID_DATA, __func__, NULL);
 		return ;
 	}
 	plane.type = OBJ_PLANE;
@@ -60,7 +60,7 @@ void	fill_cylinder(t_data *data, char **obj)
 
 	if (nb_arg(obj) != 6)
 	{
-		error_generic_rt(&data->p, ERR_RT_INVALID_DATA, __func__, NULL);
+		err_gen_rt(&data->p, RT_INVALID_DATA, __func__, NULL);
 		return ;
 	}
 	cylinder.type = OBJ_CYLINDER;

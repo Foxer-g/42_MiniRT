@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 18:11:39 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/17 06:25:55 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:11:03 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ double	sphere_distance(t_vector origin, t_vector ray, t_sphere obj)
 	return (-1.0);
 }
 
-bool	render_sphere(t_vector point, int32_t i, t_data *scene,
-		COLOR *pixel)
+bool	render_sphere(t_vector point, int32_t i, t_data *scene, COLOR *pixel)
 {
 	t_vector	normal;
 

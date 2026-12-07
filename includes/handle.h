@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 18:10:41 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 19:05:24 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:38:47 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,7 @@ void	middle_rotate(t_data *data);
 void	zoom(t_data *data, int key);
 void	fov(t_data *data, int key);
 void	arrow_move(t_data *data, int key);
-void	z_scale(t_data *data, int key);
 void	zoom_mouse(t_data *data, t_ren *r, int key);
-void	z_scale_mouse(t_data *data, int key);
 void	drag_cursor(t_data *data);
 void	select_objs(t_data *data, int64_t key);
 void	select_data(t_data *data, int key);

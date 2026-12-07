@@ -6,7 +6,7 @@
 /*   By: toespino <toespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 13:52:35 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/17 06:50:33 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:52:31 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 #define PL t_plane
 #define CY t_cylinder
 #define SP t_sphere
-#define PL_DI plane_distance
-#define CY_DI cylinder_distance
-#define SP_DI sphere_distance
+#define PL_D plane_distance
+#define CY_D cylinder_distance
+#define SP_D sphere_distance
 
 bool	ff_free(void *input)
 {
@@ -39,11 +39,11 @@ int64_t	get_ray_target(t_vector ray, t_data *s, double *distance)
 	{
 		res = -1.0;
 		if (((PL *)((void **)s->objs)[i])->type == OBJ_SPHERE)
-			res = SP_DI((t_vector){0}, ray, *(SP *)((void **)s->objs)[i]);
+			res = SP_D(s->camera.coordinate, ray, *(SP *)((void **)s->objs)[i]);
 		else if (((PL *)((void **)s->objs)[i])->type == OBJ_CYLINDER)
-			res = CY_DI((t_vector){0}, ray, *(CY *)((void **)s->objs)[i]);
+			res = CY_D(s->camera.coordinate, ray, *(CY *)((void **)s->objs)[i]);
 		else if (((PL *)((void **)s->objs)[i])->type == OBJ_PLANE)
-			res = PL_DI((t_vector){0}, ray, *(PL *)((void **)s->objs)[i]);
+			res = PL_D(s->camera.coordinate, ray, *(PL *)((void **)s->objs)[i]);
 		if (res > 0.0 && res < closest)
 		{
 			closest = res;

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 14:05:09 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/10 14:35:21 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:49:07 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,36 +21,6 @@ static uint16_t	get_size_st(t_kind type)
 	if (type == OBJ_CYLINDER)
 		return (sizeof(t_cylinder));
 	return (UINT16_MAX);
-}
-
-void	*ft_realloc_back(void *ptr, uintmax_t old_size, uintmax_t new_size)
-{
-	void	*new_ptr;
-
-	new_ptr = ft_calloc(new_size, 1);
-	if (!new_ptr)
-		return (NULL);
-	ft_memcpy(new_ptr, ptr, ft_min(old_size, new_size));
-	free(ptr);
-	return (new_ptr);
-}
-
-bool	extend_fail(t_header *header, void **arr, void *new_value)
-{
-	void		*new_arr;
-
-	if (header->count >= header->capacity)
-	{
-		new_arr = ft_extend_array_back(arr);
-		if (!new_arr)
-		{
-			free(new_value);
-			return (true);
-		}
-		*arr = new_arr;
-		header = (t_header *)*arr - 1;
-	}
-	return (false);
 }
 
 bool	ad_data_scene_objects(void **arr, void *value, t_kind type)
@@ -71,4 +41,30 @@ bool	ad_data_scene_objects(void **arr, void *value, t_kind type)
 	((void **)*arr)[header->count] = new_value;
 	header->count++;
 	return (false);
+}
+
+int	get_sign(const char *line, int *index)
+{
+	int	sign;
+
+	sign = 1;
+	while (line[*index] == '+' || line[*index] == '-')
+	{
+		if (line[*index] == '-')
+			sign *= -1;
+		(*index)++;
+	}
+	return (sign);
+}
+
+char	*objs_str(void **objs, int32_t index)
+{
+	if (((t_plane *)objs[index])->type == OBJ_PLANE)
+		return ("Plane    :");
+	else if (((t_plane *)objs[index])->type == OBJ_SPHERE)
+		return ("Sphere   :");
+	else if (((t_plane *)objs[index])->type == OBJ_CYLINDER)
+		return ("Cylinder :");
+	else
+		return ("Uknown object : ");
 }

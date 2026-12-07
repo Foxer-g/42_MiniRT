@@ -6,103 +6,114 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 13:24:22 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/10/08 16:08:05 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:24:44 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-static void	get_deci(const char *line, int *i, int *decimal, double *mantis)
+static bool	reading(t_strtod *st, char **end, const char *line)
 {
-	(*i)++;
-	while (ft_isdigit(line[*i]))
+	read_digits(st, line, 0);
+	if (line[st->i] == LOCAL)
 	{
-		*mantis = *mantis * 10.0 + (line[*i] - '0');
-		(*decimal)++;
-		(*i)++;
+		st->i++;
+		read_digits(st, line, 1);
 	}
+	if (st->digits == 0)
+	{
+		if (end)
+			*end = (char *)line;
+		return (true);
+	}
+	return (false);
 }
 
-static int	get_expo(const char *line, int *i, int *expo)
+static void	get_expo(const char *line, t_strtod *st)
 {
-	int		sign;
-	int		value;
-	int		start;
+	int	start;
+	int	neg;
 
-	start = *i;
-	(*i)++;
-	sign = 1;
-	if (line[*i] == '+' || line[*i] == '-')
+	start = st->i++;
+	neg = 0;
+	if (line[st->i] == '-' || line[st->i] == '+')
+		neg = (line[st->i++] == '-');
+	if (!ft_isdigit(line[st->i]))
 	{
-		if (line[*i] == '-')
-			sign *= -1;
-		(*i)++;
+		st->i = start;
+		return ;
 	}
-	if (!ft_isdigit(line[*i]))
+	while (ft_isdigit(line[st->i]))
 	{
-		*i = start;
-		return (0);
+		if (st->expo < 1000000)
+			st->expo = st->expo * 10 + (line[st->i] - '0');
+		st->i++;
 	}
-	value = 0;
-	while (ft_isdigit(line[*i]))
-		value = value * 10 + (line[(*i)++] - '0');
-	*expo = sign * value;
-	return (1);
+	if (neg)
+		st->expo = -st->expo;
 }
 
-static void	get_conv(double *mantis, int decimal, int expo)
+static double	get_conv(const t_strtod *st)
 {
-	while (decimal > 0)
+	long double	r;
+	long		expo;
+
+	if (st->mant == 0)
+		return (0.0);
+	expo = st->expo + st->dropped - st->decimal;
+	if (st->nsig + expo > 310)
 	{
-		*mantis /= 10.0;
-		decimal--;
+		errno = ERANGE;
+		return (HUGE_VAL);
 	}
-	if (expo >= 0)
+	if (st->nsig + expo < -330)
 	{
-		while (expo > 0)
-		{
-			*mantis *= 10.0;
-			expo--;
-		}
+		errno = ERANGE;
+		return (0.0);
+	}
+	r = (long double)st->mant * powl(10.0L, (long double)expo);
+	if (r > DBL_MAX)
+		return (errno = ERANGE, HUGE_VAL);
+	if (r < DBL_MIN)
+		errno = ERANGE;
+	return ((double)r);
+}
+
+static int	get_special(const char *line, t_strtod *st, double *out)
+{
+	*out = HUGE_VAL;
+	if (match_str(line + st->i, "infinity"))
+		st->i += 8;
+	else if (match_str(line + st->i, "inf"))
+		st->i += 3;
+	else if (match_str(line + st->i, "nan"))
+	{
+		st->i += 3;
+		*out = NAN;
 	}
 	else
-	{
-		while (expo < 0)
-		{
-			*mantis /= 10.0;
-			expo++;
-		}
-	}
-}
-
-static t_strtod	init_strtod(const char *line)
-{
-	t_strtod	st;
-
-	st.start = line;
-	st.i = leap_space((char *)line);
-	st.sign = get_sign(line, &st.i);
-	st.mantis = 0.0;
-	st.decimal = 0;
-	st.expo = 0;
-	st.end = line + st.i;
-	return (st);
+		return (0);
+	return (1);
 }
 
 double	ft_strtod(const char *line, char **end)
 {
 	t_strtod	st;
+	double		special;
 
-	st = init_strtod(line);
-	while (ft_isdigit(line[st.i]))
-		st.mantis = st.mantis * 10.0 + (line[st.i++] - '0');
-	if (line[st.i] == LOCAL)
-		get_deci(line, &st.i, &st.decimal, &st.mantis);
+	errno = 0;
+	st = fill_strtod(line);
+	if (get_special(line, &st, &special))
+	{
+		if (end)
+			*end = (char *)line + st.i;
+		return (copysign(special, (double)st.sign));
+	}
+	if (reading(&st, end, line))
+		return (0.0);
 	if (line[st.i] == 'e' || line[st.i] == 'E')
-		get_expo(line, &st.i, &st.expo);
-	*end = (char *)line + st.i;
-	get_conv(&st.mantis, st.decimal, st.expo);
-	if (line[st.i] == '\0' && st.mantis == 0.0)
-		(void)st.start;
-	return (st.mantis * st.sign);
+		get_expo(line, &st);
+	if (end)
+		*end = (char *)line + st.i;
+	return (copysign(get_conv(&st), (double)st.sign));
 }

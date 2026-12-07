@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:47:17 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/05 09:30:42 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:41:51 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ double	sphere_distance(VEC origin, VEC ray, t_sphere obj);
 
 bool	render_cylinder(VEC ray, int32_t i, t_data *scene, COLOR *pixel);
 double	cylinder_distance(VEC origin, VEC ray, t_cylinder obj);
+bool	cylinder_height(VEC origin, VEC ray, t_cylinder obj, double t);
+VEC		cylinder_coeff(VEC origin, VEC ray, t_cylinder obj);
 
 bool	render_plane(VEC ray, int32_t i, t_data *scene, COLOR *pixel);
 double	plane_distance(VEC origin, VEC ray, t_plane obj);

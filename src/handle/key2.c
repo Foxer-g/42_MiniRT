@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 13:44:18 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 18:03:50 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 09:32:01 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,19 +47,6 @@ void	arrow_move(t_data *data, int key)
 	render(data);
 }
 
-void	z_scale(t_data *data, int key)
-{
-	double	factor;
-
-	factor = FACTOR;
-	if (key == K_KP_DIVIDE)
-		factor = -factor;
-	data->ren->z_scale *= exp(factor);
-	if (data->ren->z_scale <= Z_MIN)
-		data->ren->z_scale = Z_MIN;
-	render(data);
-}
-
 void	rotate(t_data *data, int key)
 {
 	if (key == K_A)
@@ -80,16 +67,14 @@ void	rotate(t_data *data, int key)
 
 void	zoom(t_data *data, int key)
 {
-	double	factor;
-
-	factor = FACTOR;
-	if (key == K_MINUS || key == K_KP_MINUS)
-		factor = -factor;
-	data->ren->offset_x = (data->width / 2)
-		- ((data->width / 2) - data->ren->offset_x) * exp(factor);
-	data->ren->offset_y = (data->height / 2)
-		- ((data->height / 2) - data->ren->offset_y) * exp(factor);
-	data->ren->scale *= exp(factor);
+	if (key == K_KP_PLUS || key == M_SCROLL_UP)
+		data->camera.fov -= 1;
+	else
+		data->camera.fov += 1;
+	if (data->camera.fov > 175)
+		data->camera.fov = 175;
+	if (data->camera.fov < 1)
+		data->camera.fov = 1;
 	render(data);
 }
 

@@ -6,38 +6,49 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:43:31 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 16:47:16 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:14:50 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
+
+static bool	test_normal(t_data *data, double value[3], char **arr)
+{
+	if (check_obj_dvalue(&value[0], TEST_NORMALIZE)
+		|| check_obj_dvalue(&value[1], TEST_NORMALIZE)
+		|| check_obj_dvalue(&value[2], TEST_NORMALIZE))
+		return (err_gen_rt(&data->p, RT_INVALID_ORIENT, __func__, arr));
+	else if (value[0] == 0 && value[1] == 0 && value[2] == 0)
+		return (err_gen_rt(&data->p, RT_NULL_VECTOR, __func__, arr));
+	return (false);
+}
 
 static bool	check_normal(t_data *data, t_vector *vector, char **arr)
 {
 	char	*end;
 	double	value[3];
 	int		i;
+	int		err;
 
 	i = -1;
 	while (arr[++i])
 	{
 		if (!arr[i][0])
-			return (error_generic_rt(&data->p,
-					ERR_RT_VOID_VECTOR, __func__, arr));
+			return (err_gen_rt(&data->p, RT_VOID_VECTOR, __func__, arr));
 		value[i] = ft_strtod(arr[i], &end);
+		err = errno;
+		if (arr[i] == end)
+			return (err_gen_rt(&data->p, RT_VOID_DOUBLE, __func__, arr));
 		if (*end && !ft_isspace(*end))
-			return (error_generic_rt(&data->p,
-					ERR_RT_INCORECT_VECTOR, __func__, arr));
-		if (value[i] < -1 || value[i] > 1)
-			return (error_generic_rt(&data->p,
-					ERR_RT_INVALID_ORIENT, __func__, arr));
+			return (err_gen_rt(&data->p, RT_INCORECT_VECTOR, __func__, arr));
+		if (double_check(data, arr, value, err))
+			return (true);
 	}
+	if (test_normal(data, value, arr))
+		return (true);
 	vector->x = value[0];
 	vector->y = value[1];
 	vector->z = value[2];
-	if (vector->x < 1e-6 && vector->y < 1e-6 && vector->z < 1e-6)
-		return (error_generic_rt(&data->p,
-				ERR_RT_NULL_VECTOR, __func__, arr));
 	return (false);
 }
 
@@ -46,17 +57,23 @@ static bool	check_vector(t_data *data, t_vector *vector, char **arr)
 	char	*end;
 	double	value[3];
 	int		i;
+	int		err;
 
 	i = -1;
 	while (arr[++i])
 	{
 		if (!arr[i][0])
-			return (error_generic_rt(&data->p,
-					ERR_RT_VOID_VECTOR, __func__, arr));
+			return (err_gen_rt(&data->p, RT_VOID_VECTOR, __func__, arr));
 		value[i] = ft_strtod(arr[i], &end);
+		err = errno;
+		if (arr[i] == end)
+			return (err_gen_rt(&data->p, RT_VOID_DOUBLE, __func__, arr));
 		if (*end && !ft_isspace(*end))
-			return (error_generic_rt(&data->p,
-					ERR_RT_INCORECT_VECTOR, __func__, arr));
+			return (err_gen_rt(&data->p, RT_INCORECT_VECTOR, __func__, arr));
+		if (double_check(data, arr, value, err))
+			return (true);
+		if (check_obj_dvalue(value, TEST_DEFAULT))
+			return (err_gen_rt(&data->p, RT_OBJS_VALUE, __func__, arr));
 	}
 	vector->x = value[0];
 	vector->y = value[1];
@@ -72,11 +89,7 @@ bool	valid_vector(t_data *data, t_vector *vector, char *str, bool type)
 	if (!arr)
 		data_malloc_error_parse(data, __func__, true, NULL);
 	if (nb_arg(arr) != 3)
-	{
-		free_nt_arr(arr);
-		return (error_generic_rt(&data->p,
-				ERR_RT_FORMAT_VECTOR, __func__, NULL));
-	}
+		return (err_gen_rt(&data->p, RT_FORMAT_VECTOR, __func__, arr));
 	if (type)
 	{
 		if (check_normal(data, vector, arr))

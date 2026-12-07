@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/02 17:52:23 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:33:17 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ typedef struct s_bool_storage
 	bool	radius;
 	bool	height;
 	bool	diameter;
-	bool	space;
 	bool	ctrl;
 	bool	full;
 }	t_bool_storage;
@@ -63,8 +62,7 @@ typedef struct s_ren
 {
 	double			offset_x;
 	double			offset_y;
-	double			scale;
-	double			z_scale;
+	// double			scale;
 	double			alpha;
 	double			beta;
 	double			gamma;
@@ -206,7 +204,7 @@ typedef struct s_parse
 // @field fov: int32_t, Field of view of the cmera.
 typedef struct s_cam
 {
-	t_vector	orient_vector;
+	t_vector	orient;
 	t_vector	coordinate;
 	t_vector	up_vector;
 
@@ -235,6 +233,15 @@ typedef enum s_kind
 	OBJ_SPHERE,
 	OBJ_CYLINDER
 }	t_kind;
+
+typedef enum s_type_test
+{
+	TEST_DEFAULT,
+	TEST_DIMENSION,
+	TEST_RADIUS,
+	TEST_RATIO,
+	TEST_NORMALIZE
+}	t_type_test;
 
 // @doc t_data
 // @kind type
@@ -271,15 +278,17 @@ typedef struct s_data
 
 typedef struct s_strtod
 {
-	const char	*start;
-	const char	*end;
+	unsigned long long	mant;
 
-	int			i;
-	int			sign;
-	int			decimal;
-	int			expo;
+	long				dropped;
+	long				decimal;
+	long				expo;
 
-	double		mantis;
+	int					i;
+	int					sign;
+	int					nsig;
+	int					digits;
+
 }	t_strtod;
 
 #endif
