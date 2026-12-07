@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:47:17 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 09:13:51 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:31:30 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,8 @@ VEC		vector_coordinate(VEC vec, double t);
 //===================//
 
 bool	camera_basis(t_cam *cam, VEC *forward, VEC *right, VEC *up);
-bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren, VEC world_up);
+bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren);
+void	normalize_angles(t_ren *ren);
 bool	update_camera(t_data *data);
 VEC		rotate_vector(VEC vec, VEC axis, double angle);
 //==================//

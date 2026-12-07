@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:56:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 09:15:13 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:32:55 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,18 +58,6 @@ void	mouse_touch_objs_data(t_data *data, int key)
 		else if (!data->ren->stor.radius && !data->ren->stor.height)
 			((t_cylinder *)objs[data->ren->s_index])->diameter *= exp(factor);
 	}
-	render(data);
-}
-
-void	drag_cursor(t_data *data)
-{
-	if ((data->ren->mouse.prev_x == data->ren->mouse.x)
-		&& (data->ren->mouse.prev_y == data->ren->mouse.y))
-		return ;
-	data->ren->offset_x += (data->ren->mouse.prev_x - data->ren->mouse.x);
-	data->ren->offset_y += (data->ren->mouse.prev_y - data->ren->mouse.y);
-	data->ren->mouse.prev_x = data->ren->mouse.x;
-	data->ren->mouse.prev_y = data->ren->mouse.y;
 	render(data);
 }
 
