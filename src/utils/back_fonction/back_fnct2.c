@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/29 13:22:42 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/10 12:47:07 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:22:45 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,4 +68,34 @@ void	*ft_extend_array_back(void **arr)
 		return (NULL);
 	new->capacity = new_capacity;
 	return (new + 1);
+}
+
+void	*ft_realloc_back(void *ptr, uintmax_t old_size, uintmax_t new_size)
+{
+	void	*new_ptr;
+
+	new_ptr = ft_calloc(new_size, 1);
+	if (!new_ptr)
+		return (NULL);
+	ft_memcpy(new_ptr, ptr, ft_min(old_size, new_size));
+	free(ptr);
+	return (new_ptr);
+}
+
+bool	extend_fail(t_header *header, void **arr, void *new_value)
+{
+	void		*new_arr;
+
+	if (header->count >= header->capacity)
+	{
+		new_arr = ft_extend_array_back(arr);
+		if (!new_arr)
+		{
+			free(new_value);
+			return (true);
+		}
+		*arr = new_arr;
+		header = (t_header *)*arr - 1;
+	}
+	return (false);
 }

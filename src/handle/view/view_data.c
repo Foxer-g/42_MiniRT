@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   view_3.c                                           :+:      :+:    :+:   */
+/*   view_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 10:34:44 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 19:05:00 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:06:15 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ void	view_coordinate(t_data *data, t_vector vec, uint32_t w, uint32_t h)
 		free_size_arr(tmp, 3);
 		data_malloc_error(data, ERR_MALOC, __func__);
 	}
-	put_info(data, tmp[2], w, h);
+	put_info(data, tmp[0], w, h);
 	put_info(data, tmp[1], w + c->sp, h);
-	put_info(data, tmp[0], w + (2 * c->sp), h);
+	put_info(data, tmp[2], w + (2 * c->sp), h);
 	put_info(data, "Coordinate :", c->ob_w, c->ob_h - (++c->level * c->p_h));
 	free_size_arr(tmp, 3);
 }

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 11:20:04 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/11 14:50:45 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:22:51 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,7 @@ void	init_ren(t_data *data)
 	data->ren = ren;
 	ren->offset_x = 0;
 	ren->offset_y = 0;
-	ren->scale = 1;
-	ren->z_scale = 1;
+	// ren->scale = 1;
 	ren->alpha = DEFAULT_ALPHA;
 	ren->beta = DEFAULT_BETA;
 	ren->gamma = 0;

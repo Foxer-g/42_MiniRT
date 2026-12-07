@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:43:19 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/01 17:38:39 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:17:42 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ bool	camera_basis(t_cam *cam, t_vector *forward,
 {
 	t_vector	reference_up;
 
-	*forward = cam->orient_vector;
+	*forward = cam->orient;
 	reference_up = cam->up_vector;
 	if (!vector_normalize(forward) || !vector_normalize(&reference_up))
 		return (false);
@@ -86,7 +86,7 @@ bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren)
 	up = rotate_vector(up, forward, -ren->gamma);
 	if (!vector_normalize(&forward) || !vector_normalize(&up))
 		return (false);
-	cam->orient_vector = forward;
+	cam->orient = forward;
 	cam->up_vector = up;
 	return (true);
 }

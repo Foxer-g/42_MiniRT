@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:59:15 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 06:56:05 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:44:12 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ void	get_hook(t_data *data)
 {
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
 		MLX_KEYDOWN, central_keypress, data);
-	mlx_on_event(data->mlx->mlx, data->mlx->win,
-		MLX_KEYUP, central_keyup, data);
+	// mlx_on_event(data->mlx->mlx, data->mlx->win,
+	// 	MLX_KEYUP, central_keyup, data);
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
 		MLX_WINDOW_EVENT, central_window, data);
 	mlx_on_event(data->mlx->mlx, data->mlx->win,

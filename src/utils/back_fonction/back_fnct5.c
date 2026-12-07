@@ -6,57 +6,64 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 16:40:39 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/11/28 17:30:14 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:50:22 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-void	ft_rev(char *str, uintmax_t isnegative)
+void	add_digit(t_strtod *st, int d, int dec)
 {
-	uintmax_t	j;
-	char		tmp;
-
-	j = ft_strlen(str) - 1;
-	while (j > isnegative)
+	st->digits++;
+	if (st->mant == 0 && d == 0)
 	{
-		tmp = str[isnegative];
-		str[isnegative] = str[j];
-		str[j] = tmp;
-		j--;
-		isnegative++;
+		if (dec)
+			st->decimal++;
+		return ;
+	}
+	if (st->nsig < 19)
+	{
+		st->mant = st->mant * 10 + d;
+		st->nsig++;
+		if (dec)
+			st->decimal++;
+	}
+	else if (!dec)
+		st->dropped++;
+}
+
+bool	match_str(const char *str, const char *word)
+{
+	while (*word)
+	{
+		if (ft_tolower((unsigned char)*str) != *word)
+			return (false);
+		str++;
+		word++;
+	}
+	return (true);
+}
+
+void	read_digits(t_strtod *st, const char *line, int dec)
+{
+	while (ft_isdigit(line[st->i]))
+	{
+		add_digit(st, line[st->i] - '0', dec);
+		st->i++;
 	}
 }
 
-int32_t	get_10_pow(uint64_t value)
+t_strtod	fill_strtod(const char *line)
 {
-	int32_t	i;
+	t_strtod	st;
 
-	i = 0;
-	while (value > 0)
-	{
-		++i;
-		value /= 10;
-	}
-	return (i - 1);
-}
-
-char	*ft_utoa(uint64_t n)
-{
-	int32_t	i;
-	char	*result;
-
-	if (n == 0)
-		return (ft_strdup("0"));
-	result = ft_calloc(sizeof(char), get_10_pow(n) + 2);
-	if (!result)
-		return (NULL);
-	i = 0;
-	while (n > 0)
-	{
-		result[i++] = (n % 10) + '0';
-		n /= 10;
-	}
-	ft_rev(result, 0);
-	return (result);
+	st.i = leap_space((char *)line);
+	st.sign = get_sign(line, &st.i);
+	st.nsig = 0;
+	st.digits = 0;
+	st.mant = 0;
+	st.dropped = 0;
+	st.decimal = 0;
+	st.expo = 0;
+	return (st);
 }

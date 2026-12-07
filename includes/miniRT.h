@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/08 17:06:35 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 14:57:57 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:30:40 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@
 # include <stdio.h>
 
 //==========Generic Fonction==========//
+t_strtod	fill_strtod(const char *line);
+
 char		*objs_str(void **objs, int32_t index);
 char		*ft_utoa(uint64_t n);
 char		*ft_dtoa(double n);
@@ -36,8 +38,8 @@ void		*ft_extend_array_back(void **arr);
 void		free_nt_arr(char **tab);
 void		ft_rev(char *str, uintmax_t isnegative);
 void		free_size_arr(char **tab, size_t size);
-void		reset_img(mlx_context mlx, mlx_image img, \
-int64_t width, int64_t height);
+void		add_digit(t_strtod *st, int d, int dec);
+void		read_digits(t_strtod *st, const char *line, int dec);
 
 int32_t		get_10_pow(uint64_t value);
 
@@ -51,6 +53,7 @@ bool		ad_data_scene_objects(void **arr, void *value, t_kind type);
 bool		ft_isvoid(char *line);
 bool		is_k_arrow(int64_t key);
 bool		is_rotate(int64_t key);
+bool		match_str(const char *str, const char *word);
 //===================================//
 
 //====For Initialization And Free====//
@@ -74,7 +77,8 @@ void		data_malloc_error\
 (t_data *data, char *error, const char *location);
 
 bool		error_perror_b(char *error, const char *loc, int type, int fd);
-bool		error_generic_rt(t_parse *p, char *error_message, const char *loc, char **array);
+bool		err_gen_rt(t_parse *p, char *error_message,
+				const char *loc, char **array);
 bool		error_generic(char *error_message, const char *loc, bool operator);
 //=====================================//
 #endif

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 09:55:23 by toespino          #+#    #+#             */
-/*   Updated: 2026/11/17 06:26:32 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:22:33 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,8 @@ static double	cylinder_side(t_vector origin, t_vector ray, t_cylinder obj)
 	return (-1.0);
 }
 
-static double  cylinder_cap(t_vector origin, t_vector ray, t_cylinder obj, double side)
+static double	cylinder_cap(t_vector origin, t_vector ray,
+	t_cylinder obj, double side)
 {
 	t_vector	center;
 	t_vector	hit;

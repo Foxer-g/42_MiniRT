@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 09:51:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 14:59:04 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:12:36 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,8 @@ void	data_malloc_error\
 	exit (EXIT_FAILURE);
 }
 
-bool	error_generic_rt(t_parse *p, char *error_message, const char *loc, char **array)
+bool	err_gen_rt(t_parse *p, char *error_message,
+		const char *loc, char **array)
 {
 	if (array != NULL)
 		free_nt_arr(array);
