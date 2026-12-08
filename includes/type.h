@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 17:01:22 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:46:13 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,6 @@
 # include "mlx_extended.h"
 
 # define COLOR mlx_color
-
-//////////TEMPORAIRE_PEUX_CHANGER///////////
 
 typedef struct s_control
 {
@@ -45,6 +43,8 @@ typedef struct s_bool_storage
 	bool	radius;
 	bool	height;
 	bool	diameter;
+	bool	brght;
+
 	bool	param;
 	bool	ctrl;
 	bool	full;
@@ -63,8 +63,6 @@ typedef struct s_mouse
 
 typedef struct s_ren
 {
-	double			offset_x;
-	double			offset_y;
 	double			alpha;
 	double			beta;
 	double			gamma;
@@ -76,8 +74,6 @@ typedef struct s_ren
 	t_mouse			mouse;
 	t_control		control;
 }	t_ren;
-
-///////////////////////////////////////////////////
 
 // @doc t_nc
 // @kind type
@@ -275,7 +271,6 @@ typedef struct s_data
 	t_vector	forward;
 	t_vector	right;
 	t_vector	up;
-	t_vector	cam_pos_one;
 
 }	t_data;
 

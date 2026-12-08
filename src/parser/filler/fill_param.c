@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 15:24:14 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 13:59:58 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:43:08 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,18 +27,16 @@ void	fill_ambient_lighting(t_data *data, t_parse *p, char **obj)
 
 void	fill_camera(t_data *data, t_parse *p, char **obj)
 {
-	data->cam_pos_one = (t_vector){0};
 	if (p->c)
 		err_gen_rt(p, ERR_ALREADY_USE, __func__, NULL);
 	else if (nb_arg(obj) != 4)
 		err_gen_rt(p, RT_INVALID_DATA, __func__, NULL);
-	else if (valid_vector(data, &data->cam_pos_one, obj[1], TEST_DEFAULT))
+	else if (valid_vector(data, &data->camera.coordinate, obj[1], TEST_DEFAULT))
 		return ;
 	else if (valid_vector(data, &data->camera.orient, obj[2], TEST_NORMALIZE))
 		return ;
 	else if (valid_fov(data, obj[3]))
 		return ;
-	data->camera.coordinate = (t_vector){0};
 	data->camera.up_vector = (t_vector){0, 1, 0};
 	data->initial_camera = data->camera;
 	data->camera.cop_fov = data->camera.fov;

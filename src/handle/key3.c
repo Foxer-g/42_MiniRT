@@ -6,49 +6,17 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 16:58:45 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 17:52:56 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:30:36 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-void	select_data(t_data *data, int key)
-{
-	void	**objs;
-
-	objs = (void **)data->objs;
-	if (((t_plane *)objs[data->ren->s_index])->type == OBJ_SPHERE
-		&& key == K_KP_1 && !data->ren->stor.height
-		&& !data->ren->stor.diameter)
-		data->ren->stor.radius = !data->ren->stor.radius;
-	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_CYLINDER)
-	{
-		if (key == K_KP_1 && !data->ren->stor.radius
-			&& !data->ren->stor.height)
-			data->ren->stor.diameter = !data->ren->stor.diameter;
-		else if (key == K_KP_2 && !data->ren->stor.radius
-			&& !data->ren->stor.diameter)
-			data->ren->stor.height = !data->ren->stor.height;
-	}
-}
-
-void	zoom(t_data *data, int key)
-{
-	if (key == K_KP_PLUS || key == M_SCROLL_UP)
-		data->camera.fov -= 1;
-	else
-		data->camera.fov += 1;
-	if (data->camera.fov > 175)
-		data->camera.fov = 175;
-	if (data->camera.fov < 1)
-		data->camera.fov = 1;
-	render(data);
-}
-
 static void	arrow_in_control(t_data *data, int key)
 {
 	t_vector	*vec;
 
+	vec = &((t_plane *)((void **)data->objs)[data->ren->s_index])->coordinate;
 	if (data->ren->stor.param)
 	{
 		if (data->ren->p_index == 0)
@@ -58,8 +26,6 @@ static void	arrow_in_control(t_data *data, int key)
 		else
 			vec = &data->camera.coordinate;
 	}
-	else
-		vec = &((t_plane *)((void **)data->objs)[data->ren->s_index])->coordinate;
 	if (key == K_RIGHT)
 		vec->x += 1;
 	else if (key == K_LEFT)
@@ -81,13 +47,89 @@ void	arrow_move(t_data *data, int key)
 	else
 	{
 		if (key == K_RIGHT)
-			data->ren->offset_x += SPACE;
+			data->camera.coordinate.x += SPACE;
 		else if (key == K_LEFT)
-			data->ren->offset_x -= SPACE;
+			data->camera.coordinate.x -= SPACE;
 		else if (key == K_UP)
-			data->ren->offset_y -= SPACE;
+			data->camera.coordinate.y += SPACE;
 		else if (key == K_DOWN)
-			data->ren->offset_y += SPACE;
+			data->camera.coordinate.y -= SPACE;
+		else if (key == K_KP_MULTIPLY)
+			data->camera.coordinate.z += SPACE;
+		else if (key == K_KP_DIVIDE)
+			data->camera.coordinate.z -= SPACE;
 	}
+	render(data);
+}
+
+static void	rotate_in_control_extend(t_plane *obj, int key, double c, double s)
+{
+	double	tmp;
+
+	if (key == K_W || key == K_S)
+	{
+		if (key == K_W)
+			s = -s;
+		tmp = obj->normal.x;
+		obj->normal.x = tmp * c + obj->normal.z * s;
+		obj->normal.z = -tmp * s + obj->normal.z * c;
+	}
+	else if (key == K_E || key == K_Q)
+	{
+		if (key == K_E)
+			s = -s;
+		tmp = obj->normal.x;
+		obj->normal.x = tmp * c - obj->normal.y * s;
+		obj->normal.y = tmp * s + obj->normal.y * c;
+	}
+}
+
+static bool	rotate_in_control(t_data *data, int key)
+{
+	t_plane		*obj;
+	double		tmp;
+	double		c;
+	double		s;
+
+	obj = ((t_plane *)((void **)data->objs)[data->ren->s_index]);
+	if (obj->type == OBJ_SPHERE)
+		return (true);
+	c = cos(2.0 * M_PI / 180.0);
+	s = sin(2.0 * M_PI / 180.0);
+	if (key == K_A || key == K_D)
+	{
+		if (key == K_A)
+			s = -s;
+		tmp = obj->normal.y;
+		obj->normal.y = tmp * c - obj->normal.z * s;
+		obj->normal.z = tmp * s + obj->normal.z * c;
+	}
+	rotate_in_control_extend(obj, key, c, s);
+	return (false);
+}
+
+void	rotate(t_data *data, int key)
+{
+	if (data->ren->stor.ctrl)
+	{
+		if (rotate_in_control(data, key))
+			return ;
+	}
+	else
+	{
+		if (key == K_A)
+			data->ren->beta -= 0.02;
+		else if (key == K_D)
+			data->ren->beta += 0.02;
+		else if (key == K_S)
+			data->ren->alpha -= 0.02;
+		else if (key == K_W)
+			data->ren->alpha += 0.02;
+		else if (key == K_Q)
+			data->ren->gamma -= 0.02;
+		else if (key == K_E)
+			data->ren->gamma += 0.02;
+	}
+	normalize_angles(data->ren);
 	render(data);
 }

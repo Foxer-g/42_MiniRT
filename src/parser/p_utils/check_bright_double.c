@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 17:08:09 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/05 14:49:10 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:34:11 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@ bool	double_check(t_data *data, char **arr, double *value, int err)
 		return (err_gen_rt(&data->p, RT_INFINITY, __func__, arr));
 	if (err == ERANGE && *value == 0.0)
 		return (err_gen_rt(&data->p, RT_UNDERFLOW, __func__, arr));
-	// if (err == ERANGE)
-	//     return (err_gen_rt(&data->p, RT_UNDERFLOW, __func__, arr));
 	return (false);
 }
 

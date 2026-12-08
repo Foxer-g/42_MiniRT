@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:37:08 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 17:54:03 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:25:51 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,7 @@ void	view_light(t_data *data, uint32_t w, uint32_t h)
 
 void	view_cam(t_data *data, uint32_t w, uint32_t h)
 {
-	t_vector	vec;
-
-	vec.x = data->camera.coordinate.x + data->ren->offset_x;
-	vec.y = data->camera.coordinate.y + data->ren->offset_x;
-	vec.x = data->camera.coordinate.z;
 	put_info(data, "Camera : ", w, h);
 	pam_view_normal(data, data->camera.orient, w, h);
-	pam_view_coordinate(data, vec, w, h);
+	pam_view_coordinate(data, data->camera.coordinate, w, h);
 }

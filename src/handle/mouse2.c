@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:56:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 17:53:08 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:31:13 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,40 +17,50 @@ void	drag_cursor(t_data *data)
 	if ((data->ren->mouse.prev_x == data->ren->mouse.x)
 		&& (data->ren->mouse.prev_y == data->ren->mouse.y))
 		return ;
-	data->ren->offset_x += (data->ren->mouse.prev_x - data->ren->mouse.x);
-	data->ren->offset_y += (data->ren->mouse.prev_y - data->ren->mouse.y);
+	data->camera.coordinate.x
+		+= ((data->ren->mouse.prev_x - data->ren->mouse.x) / 20);
+	data->camera.coordinate.y
+		-= ((data->ren->mouse.prev_y - data->ren->mouse.y) / 20);
 	data->ren->mouse.prev_x = data->ren->mouse.x;
 	data->ren->mouse.prev_y = data->ren->mouse.y;
 	render(data);
 }
 
-static	void	mouse_touch_objs_data_extend(t_data *data, int key)
+static	void	mouse_touch_objs_data_extend(t_data *data, t_bool_storage *s,
+	void **objs, double factor)
 {
-	(void)data;
-	(void)key;
+	if (((t_plane *)objs[data->ren->s_index])->type == OBJ_CYLINDER)
+	{
+		if (!s->radius && !s->diameter && !s->param && !s->brght && s->height)
+			c_dim(exp(factor),
+				&((t_cylinder *)objs[data->ren->s_index])->height, true);
+		else if (!s->radius && !s->height && !s->param
+			&& !s->brght && s->diameter)
+			c_dim(exp(factor),
+				&((t_cylinder *)objs[data->ren->s_index])->diameter, true);
+	}
 	return ;
 }
 
 void	mouse_touch_objs_data(t_data *data, int key)
 {
-	void	**objs;
-	double	factor;
+	t_bool_storage	*s;
+	void			**objs;
+	double			factor;
 
+	s = &data->ren->stor;
 	factor = FACTOR;
 	if (key == M_SCROLL_DOWN)
 		factor = -factor;
 	objs = (void **)data->objs;
-	if (((t_plane *)objs[data->ren->s_index])->type == OBJ_SPHERE
-		&& !data->ren->stor.height && !data->ren->stor.diameter)
-		((t_sphere *)objs[data->ren->s_index])->radius *= exp(factor);
-	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_CYLINDER)
-	{
-		if (!data->ren->stor.radius && !data->ren->stor.diameter)
-			((t_cylinder *)objs[data->ren->s_index])->height *= exp(factor);
-		else if (!data->ren->stor.radius && !data->ren->stor.height)
-			((t_cylinder *)objs[data->ren->s_index])->diameter *= exp(factor);
-	}
-	mouse_touch_objs_data_extend(data, key);
+	if (!s->radius && !s->height && !s->diameter && !s->param && s->brght)
+		c_bri(data, factor);
+	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_SPHERE
+		&& !s->height && !s->diameter && !s->param && !s->brght && s->radius)
+		c_dim(exp(factor),
+			&((t_sphere *)objs[data->ren->s_index])->radius, true);
+	else if (1)
+		mouse_touch_objs_data_extend(data, s, objs, factor);
 	render(data);
 }
 

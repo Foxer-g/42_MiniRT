@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 10:22:16 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 11:27:48 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:37:33 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,8 +122,8 @@ the correct format IN "
 
 # define DEF_WIDTH 760
 # define DEF_HEIGHT 480
-# define POS_X 960//screen_center_x
-# define POS_Y 540//screen_center_y
+# define POS_X 960
+# define POS_Y 540
 
 # define DEFAULT_ALPHA 0.0
 # define DEFAULT_BETA 0.0
@@ -134,7 +134,7 @@ the correct format IN "
 # define TYPO "includes/minecraft.ttf"
 # define TITLE "Mongolian Rescue Therapy"
 
-# define SPACE 5
+# define SPACE 2
 # define ADD 1
 # define FACTOR 0.03
 # define Z_MAX 10.0

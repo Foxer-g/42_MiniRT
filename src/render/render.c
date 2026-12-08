@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 16:20:19 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:49:04 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,10 @@ static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene)
 	fov = tan(scene->camera.fov * M_PI / 360.0);
 	ray = vector_add(scene->forward,
 			vector_coordinate(scene->right,
-				(2.0 * (x + 0.5 + scene->ren->offset_x)
-					/ scene->width - 1.0) * fov));
+				(2.0 * (x + 0.5) / scene->width - 1.0) * fov));
 	ray = vector_add(ray,
 			vector_coordinate(scene->up, (1.0 - 2.0
-					* (y + 0.5 + scene->ren->offset_y) / scene->height)
+					* (y + 0.5) / scene->height)
 				* fov * scene->height / scene->width));
 	return (ray);
 }
@@ -85,15 +84,12 @@ bool	render(t_data *scn)
 			&scn->forward, &scn->right, &scn->up))
 		return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 	i = -1;
-	if (1)//!scn->ren->stor.ctrl)
+	while (++i < scn->height)
 	{
-		while (++i < scn->height)
-		{
-			j = -1;
-			while (++j < scn->width)
-				if (!calculate_pixel(j, i, i * scn->width + j, scn))
-					return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
-		}
+		j = -1;
+		while (++j < scn->width)
+			if (!calculate_pixel(j, i, i * scn->width + j, scn))
+				return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 	}
 	if (generate_img(scn))
 		return (true);
