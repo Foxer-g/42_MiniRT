@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 04:55:00 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/03 15:25:39 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 06:14:53 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,4 +45,11 @@ t_vector	vector_coordinate(t_vector vec, double t)
 	res.y = vec.y * t;
 	res.z = vec.z * t;
 	return (res);
+}
+
+void	normalize_angles(t_ren *ren)
+{
+	ren->alpha = fmod(ren->alpha, 2.0 * M_PI);
+	ren->beta = fmod(ren->beta, 2.0 * M_PI);
+	ren->gamma = fmod(ren->gamma, 2.0 * M_PI);
 }
