@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 13:44:18 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/09 07:17:03 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 08:23:23 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,9 +83,9 @@ void	zoom(t_data *data, int key)
 		data->camera.fov -= 1;
 	else
 		data->camera.fov += 1;
-	if (data->camera.fov > 175)
-		data->camera.fov = 175;
-	if (data->camera.fov < 1)
-		data->camera.fov = 1;
+	if (data->camera.fov > 180)
+		data->camera.fov = 180;
+	if (data->camera.fov < 0)
+		data->camera.fov = 0;
 	render(data);
 }

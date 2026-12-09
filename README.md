@@ -64,16 +64,44 @@ of the repository (see [Instructions](#instructions)).
 | Middle mouse button + drag         | Look around (yaw and pitch)                   |
 | Right mouse button + drag          | Roll the camera                               |
 | Mouse wheel, numpad `+`, `-`       | Zoom in / out (changes the field of view)     |
-| Arrow keys, numpad `4` `5` `6` `8` | Shift the view                                |
 | Left mouse button + drag           | Shift the view                                |
 | `R` or numpad `0`                  | Reset the view (rotation, shift and zoom)     |
 | `F`                                | Toggle full screen                            |
 | `Left Ctrl`                        | Toggle the object inspector (see below)       |
+| `Left Arrow` / `Right Arrow`       | Move the camera in is x axis                  |
+| `Down Arrow` / `Up Arrow`          | Move the camera in is y axis                  |
+| `Divide keypad` / `Multi keypad`   | Move the camera in is z axis                  |
+| `Left Ctrl`                        | Toggle the object inspector (see below)       |
+
+| Input When left Ctrl toggle        | Action                                        |
+|------------------------------------|-----------------------------------------------|
+| `A` / `D`                          | Turn the object left / right (yaw)            |
+| `W` / `S`                          | Turn the object up / down (pitch)             |
+| `Q` / `E`                          | Roll the object counter-clockwise / clockwise |
+| Middle mouse button + drag         | Desactivate                                   |
+| Right mouse button + drag          | Desactivate                                   |
+| Mouse wheel, numpad `+`, `-`       | Use to navigate in object                     |
+| Left mouse button + drag           | Desactivate                                   |
+| `R` or numpad `0`                  | Desactivate                                   |
+| `F`                                | Desactivate                                   |
+| `Left Ctrl`                        | Toggle the object inspector                   |
+| `Left Arrow` / `Right Arrow`       | Move the object in is x axis                  |
+| `Down Arrow` / `Up Arrow`          | Move the object in is y axis                  |
+| `Divide keypad` / `Multi keypad`   | Move the object in is z axis                  |
+| `4`                                | Seclect Ambient light                         |
+| `5`                                | Seclect Lights                                |
+| `6`                                | Seclect Camera                                |
+| `B`                                | Select Brightness                             |
+| `P`                                | Seclect Coordinate                            |
+
 
 In the **object inspector** (`Left Ctrl`), the mouse wheel cycles through the
 objects of the scene. With numpad `1` (sphere radius, cylinder diameter) or
-numpad `2` (cylinder height) a property is selected, and the mouse wheel then
+numpad `2` (cylinder height) a property is selected, and the mouse wheel and `+`, `-`
+resizes it. 
+When `B` toggle and Ambient light or Lights selected, mouse wheel and `+`, `-`
 resizes it.
+When `P` toggle an Lights selected, Arrow modifie is coordinate.
 Press `Left Ctrl` again to leave the inspector.
 
 ## Instructions
@@ -104,7 +132,7 @@ make re       # fclean + all
 ### Execution
 
 ```bash
-./miniRT \*.rt
+./miniRT *.rt
 ```
 
 The first and only argument is a scene description file ending with `.rt`.
