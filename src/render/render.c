@@ -6,11 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/09 07:09:55 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:17:03 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "miniRT.h"
+#include "minirt.h"
 
 static t_vector	generate_ray(int32_t x, int32_t y, t_data *scene)
 {

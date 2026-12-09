@@ -6,11 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 16:40:39 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 14:50:22 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:17:03 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "miniRT.h"
+#include "minirt.h"
 
 void	add_digit(t_strtod *st, int d, int dec)
 {

@@ -6,11 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 11:05:30 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/08 15:36:08 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:17:03 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "miniRT.h"
+#include "minirt.h"
 
 int	main(int ac, char **av)
 {
