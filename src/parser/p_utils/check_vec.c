@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:43:31 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/09 07:17:03 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 08:09:20 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,8 @@ static bool	test_normal(t_data *data, double value[3], char **arr)
 		|| check_obj_dvalue(&value[1], TEST_NORMALIZE)
 		|| check_obj_dvalue(&value[2], TEST_NORMALIZE))
 		return (err_gen_rt(&data->p, RT_INVALID_ORIENT, __func__, arr));
-	norm = sqrt(value[0] * value[0]
-			+ value[1] * value[1]
-			+ value[2] * value[2]);
-	if (fabs(norm - 1.0) > 1e-6)
+	norm = sqrt(pow(value[0], 2) + pow(value[1], 2) + pow(value[2], 2));
+	if (norm < 1e-6)
 		return (err_gen_rt(&data->p, RT_UNORMALIZE_VECTOR, __func__, arr));
 	return (false);
 }
