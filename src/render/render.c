@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 19:42:30 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:30:07 by toespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,6 @@ static bool	calculate_pixel(int32_t x, int32_t y, int64_t index, t_data *scene)
 	if (!vector_normalize(&ray))
 		return (false);
 	to_render = get_ray_target(ray, scene, &distance);
-	scene->img_c[index] = (mlx_color){.rgba = 0xFFFFFF};
-	scene->img_c[index] = (mlx_color){.rgba = RGBA_MAG};
 	if (to_render == -1)
 	{
 		scene->img_c[index] = (mlx_color){0};
