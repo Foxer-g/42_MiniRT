@@ -19,6 +19,14 @@ colour of that point from the lights of the scene.
   with **hard shadows**.
 - Interactive: the camera can be rotated, the field of view changed
   and the objects resized while the program is running (see [Controls](#controls)).
+#### Upcoming features
+
+- FXAA: Post-processing light-weight anti-aliasing algorithm.
+- Dithering.
+- More object: triangle.
+- Texture handle.
+- Multithreading.
+- Reflexion.
 
 ### Scene file format
 
