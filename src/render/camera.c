@@ -6,12 +6,17 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:43:19 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/09 06:15:13 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:08:58 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
+/*
+** Camera basis: forward (view direction), right and up, all unit length.
+** When the camera looks (almost) straight along its reference up vector,
+** (0, 0, 1) is used instead so the basis never degenerates.
+*/
 bool	camera_basis(t_cam *cam, t_vector *forward,
 	t_vector *right, t_vector *up)
 {
@@ -48,6 +53,10 @@ t_vector	rotate_vector(t_vector vec, t_vector axis, double angle)
 	return (result);
 }
 
+/*
+** Yaw (beta) turns around the world vertical, pitch (alpha) around the
+** camera right axis. Positive beta looks right, positive alpha looks up.
+*/
 static void	look_around(t_vector *forward, t_vector *right, t_ren *ren)
 {
 	t_vector	world_up;
@@ -58,6 +67,12 @@ static void	look_around(t_vector *forward, t_vector *right, t_ren *ren)
 	*forward = rotate_vector(*forward, *right, -ren->alpha);
 }
 
+/*
+** The camera is always rebuilt from the orientation read in the scene file:
+** yaw, then pitch, then roll (gamma) around the final view direction.
+** Positive gamma rolls the camera clockwise. Only orient_vector and
+** up_vector are written, so the position and the fov are left untouched.
+*/
 bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren)
 {
 	t_vector	forward;

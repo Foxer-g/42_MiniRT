@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 10:47:17 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 19:34:49 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:04:39 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ bool	render(t_data *scene);
 COLOR	render_point(VEC point, t_data *scene, uint64_t index, VEC normal);
 
 bool	ff_free(void *imput);
-void	create_img(t_data *scene);
 int64_t	get_ray_target(VEC ray, t_data *scene, double *distance);
 t_nc	get_color(VEC point, t_data *scene, uint64_t index, VEC normal);
 
@@ -48,13 +47,10 @@ double	vector_dot(VEC vec1, VEC vec2);
 VEC		vector_cross(VEC a, VEC b);
 VEC		vector_coordinate(VEC vec, double t);
 
-//===================//
-
 bool	camera_basis(t_cam *cam, VEC *forward, VEC *right, VEC *up);
 bool	camera_rotate(t_cam *cam, t_cam *initial, t_ren *ren);
 void	normalize_angles(t_ren *ren);
 bool	update_camera(t_data *data);
 VEC		rotate_vector(VEC vec, VEC axis, double angle);
-//==================//
 
 #endif

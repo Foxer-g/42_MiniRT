@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 12:59:48 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/07 18:59:09 by toespino         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:09:55 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,15 +85,12 @@ bool	render(t_data *scn)
 			&scn->forward, &scn->right, &scn->up))
 		return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 	i = -1;
-	if (!scn->ren->stor.ctrl)
+	while (++i < scn->height)
 	{
-		while (++i < scn->height)
-		{
-			j = -1;
-			while (++j < scn->width)
-				if (!calculate_pixel(j, i, i * scn->width + j, scn))
-					return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
-		}
+		j = -1;
+		while (++j < scn->width)
+			if (!calculate_pixel(j, i, i * scn->width + j, scn))
+				return (error_generic(ERR_CALCUL_INCORECT, __func__, true));
 	}
 	if (generate_img(scn))
 		return (true);

@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:59:15 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 12:44:12 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:34:43 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,6 @@ void	get_hook(t_data *data)
 {
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
 		MLX_KEYDOWN, central_keypress, data);
-	// mlx_on_event(data->mlx->mlx, data->mlx->win,
-	// 	MLX_KEYUP, central_keyup, data);
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
 		MLX_WINDOW_EVENT, central_window, data);
 	mlx_on_event(data->mlx->mlx, data->mlx->win,
@@ -61,9 +59,10 @@ void	generate_control(t_data *data)
 	void		**objs;
 
 	objs = (void **)data->objs;
-	data->ren->control.d_value = 0;
+	data->ren->control.d_value = 0.0;
 	data->ren->control.i_value = 0;
 	view_object(data, &data->ren->control, objs);
+	view_param(data, &data->ren->control);
 	view_info(data, &data->ren->control);
 }
 
@@ -89,8 +88,7 @@ bool	generate_img(t_data *data)
 				j, i, data->img_c[i * data->width + j]);
 	}
 	mlx_put_image_to_window(m->mlx, m->win, m->img, 0, 0);
-	if (!data->ren->stor.ctrl)
-		++data->count;
+	++data->count;
 	if (data->ren->stor.ctrl)
 		generate_control(data);
 	return (false);

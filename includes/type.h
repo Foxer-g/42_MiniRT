@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 14:38:21 by toespino          #+#    #+#             */
-/*   Updated: 2026/12/05 16:33:17 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:05:07 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@
 
 # define COLOR mlx_color
 
-//////////TEMPORAIRE_PEUX_CHANGER///////////
-
 typedef struct s_control
 {
 	double		d_value;
@@ -34,6 +32,8 @@ typedef struct s_control
 	uint32_t	ob_w;
 	uint32_t	in_h;
 	uint32_t	in_w;
+	uint32_t	pam_h;
+	uint32_t	pam_w;
 
 	int32_t		i_value;
 }	t_control;
@@ -43,6 +43,9 @@ typedef struct s_bool_storage
 	bool	radius;
 	bool	height;
 	bool	diameter;
+	bool	brght;
+
+	bool	param;
 	bool	ctrl;
 	bool	full;
 }	t_bool_storage;
@@ -60,21 +63,17 @@ typedef struct s_mouse
 
 typedef struct s_ren
 {
-	double			offset_x;
-	double			offset_y;
-	// double			scale;
 	double			alpha;
 	double			beta;
 	double			gamma;
 
 	int32_t			s_index;
+	int32_t			p_index;
 
 	t_bool_storage	stor;
 	t_mouse			mouse;
 	t_control		control;
 }	t_ren;
-
-///////////////////////////////////////////////////
 
 // @doc t_nc
 // @kind type

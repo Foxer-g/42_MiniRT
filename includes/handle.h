@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 18:10:41 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 08:38:47 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:39:23 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,13 @@ void	central_mouse(int key, void *param);
 void	central_mouse_up(int key, void *param);
 void	central_scroll(int key, void *param);
 void	central_keypress(int key, void *param);
-void	central_keyup(int key, void *param);
 void	ctrl_manage(t_data *data);
 void	motion_manage(void *param);
 
 void	rotate(t_data *dcata, int key);
 void	middle_rotate(t_data *data);
 void	zoom(t_data *data, int key);
-void	fov(t_data *data, int key);
 void	arrow_move(t_data *data, int key);
-void	zoom_mouse(t_data *data, t_ren *r, int key);
 void	drag_cursor(t_data *data);
 void	select_objs(t_data *data, int64_t key);
 void	select_data(t_data *data, int key);
@@ -40,17 +37,29 @@ void	mouse_touch_objs_data(t_data *data, int key);
 void	key_touch_objs_data(t_data *data, int key);
 
 void	view_object(t_data *data, t_control *control, void **objs);
+void	view_param(t_data *data, t_control *c);
+void	view_amblight(t_data *data, uint32_t w, uint32_t h);
+void	view_cam(t_data *data, uint32_t w, uint32_t h);
+void	view_light(t_data *data, uint32_t w, uint32_t h);
 void	view_info(t_data *data, t_control *control);
 void	view_coordinate(t_data *data, t_vector vec, uint32_t w, uint32_t h);
+void	pam_view_coordinate(t_data *data,
+			t_vector vec, uint32_t w, uint32_t h);
 void	view_color(t_data *data, mlx_color color, uint32_t w, uint32_t h);
+void	pam_view_color(t_data *data, mlx_color color, uint32_t w, uint32_t h);
 void	view_normal(t_data *data, t_vector vec, uint32_t w, uint32_t h);
+void	pam_view_normal(t_data *data, t_vector vec, uint32_t w, uint32_t h);
 void	view_plane(t_data *data, void **objs, uint32_t w, uint32_t h);
 void	view_sphere(t_data *data, void **objs, uint32_t w, uint32_t h);
 void	view_cylinder(t_data *data, void **objs, uint32_t w, uint32_t h);
 void	view_double_value(t_data *data, char *msg, uint32_t w, uint32_t h);
+void	pam_view_double_value(t_data *data, char *msg, uint32_t w, uint32_t h);
 void	view_int_value(t_data *data, char *msg, uint32_t w, uint32_t h);
-void	view_vector(t_data *data, t_vector vec, uint32_t w, uint32_t h);
 void	put_info(t_data *data, char *str, uint32_t w, uint32_t h);
+
+//VALUE_HANDLE//
+void	c_bri(t_data *data, double add);
+void	c_dim(double add, double *value, bool operator);
 
 void	generate_control(t_data *data);
 

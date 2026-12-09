@@ -6,62 +6,74 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 13:44:18 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 09:32:01 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:06:49 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
 
-void	select_data(t_data *data, int key)
+void	key_touch_objs_data(t_data *data, int key)
 {
-	void	**objs;
+	t_bool_storage	*s;
+	void			**objs;
+	double			add;
 
+	s = &data->ren->stor;
+	add = ADD;
+	if (key == K_MINUS || key == K_KP_MINUS)
+		add = -add;
 	objs = (void **)data->objs;
-	if (((t_plane *)objs[data->ren->s_index])->type == OBJ_SPHERE
-		&& key == K_KP_1 && !data->ren->stor.height
-		&& !data->ren->stor.diameter)
-		data->ren->stor.radius = !data->ren->stor.radius;
+	if (!s->radius && !s->height && !s->diameter && !s->param && s->brght)
+		c_bri(data, add);
+	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_SPHERE
+		&& !s->height && !s->diameter && !s->param && !s->brght && s->radius)
+		c_dim(add, &((t_sphere *)objs[data->ren->s_index])->radius, 0);
 	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_CYLINDER)
 	{
-		if (key == K_KP_1 && !data->ren->stor.radius
-			&& !data->ren->stor.height)
-			data->ren->stor.diameter = !data->ren->stor.diameter;
-		else if (key == K_KP_2 && !data->ren->stor.radius
-			&& !data->ren->stor.diameter)
-			data->ren->stor.height = !data->ren->stor.height;
+		if (!s->radius && !s->diameter && !s->param && !s->brght && s->height)
+			c_dim(add, &((t_cylinder *)objs[data->ren->s_index])->height, 0);
+		else if (!s->radius && !s->height && !s->param
+			&& !s->brght && s->diameter)
+			c_dim(add, &((t_cylinder *)objs[data->ren->s_index])->diameter, 0);
 	}
-}
-
-void	arrow_move(t_data *data, int key)
-{
-	if (data->ren->stor.ctrl)
-		return ;
-	else if (key == K_RIGHT || key == K_KP_6)
-		data->ren->offset_x += SPACE;
-	else if (key == K_LEFT || key == K_KP_4)
-		data->ren->offset_x -= SPACE;
-	else if (key == K_UP || key == K_KP_8)
-		data->ren->offset_y -= SPACE;
-	else if (key == K_DOWN || key == K_KP_5)
-		data->ren->offset_y += SPACE;
 	render(data);
 }
 
-void	rotate(t_data *data, int key)
+void	select_data(t_data *data, int key)
 {
-	if (key == K_A)
-		data->ren->beta -= 0.02;
-	else if (key == K_D)
-		data->ren->beta += 0.02;
-	else if (key == K_S)
-		data->ren->alpha -= 0.02;
-	else if (key == K_W)
-		data->ren->alpha += 0.02;
-	else if (key == K_Q)
-		data->ren->gamma -= 0.02;
-	else if (key == K_E)
-		data->ren->gamma += 0.02;
-	normalize_angles(data->ren);
+	t_bool_storage	*s;
+	void			**objs;
+
+	s = &data->ren->stor;
+	objs = (void **)data->objs;
+	if (key == K_P && !s->radius && !s->height && !s->diameter && !s->brght)
+		s->param = !s->param;
+	else if (key == K_B && !s->radius && !s->height
+		&& !s->diameter && !s->param)
+		s->brght = !s->brght;
+	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_SPHERE
+		&& key == K_KP_1 && !s->height && !s->diameter && !s->brght
+		&& !s->param)
+		s->radius = !s->radius;
+	else if (((t_plane *)objs[data->ren->s_index])->type == OBJ_CYLINDER)
+	{
+		if (key == K_KP_1 && !s->radius && !s->height && !s->brght && !s->param)
+			s->diameter = !s->diameter;
+		else if (key == K_KP_2 && !s->radius && !s->diameter
+			&& !s->brght && !s->param)
+			s->height = !s->height;
+	}
+}
+
+void	reset_sim(t_data *data)
+{
+	data->ren->alpha = DEFAULT_ALPHA;
+	data->ren->beta = DEFAULT_BETA;
+	data->ren->gamma = DEFAULT_GAMMA;
+	data->camera.fov = data->camera.cop_fov;
+	data->camera.coordinate = data->initial_camera.coordinate;
+	data->ren->s_index = 0;
+	data->ren->p_index = 0;
 	render(data);
 }
 
@@ -77,18 +89,3 @@ void	zoom(t_data *data, int key)
 		data->camera.fov = 1;
 	render(data);
 }
-
-// void	zoom(t_data *data, int key)
-// {
-// 	double	factor;
-
-// 	factor = FACTOR;
-// 	if (key == K_MINUS || key == K_KP_MINUS)
-// 		factor = -factor;
-// 	data->ren->offset_x = (data->width / 2)
-// 		- ((data->width / 2) - data->ren->offset_x) * exp(factor);
-// 	data->ren->offset_y = (data->height / 2)
-// 		- ((data->height / 2) - data->ren->offset_y) * exp(factor);
-// 	data->ren->scale *= exp(factor);
-// 	render(data);
-// }

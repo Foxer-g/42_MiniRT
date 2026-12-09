@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   view_2.c                                           :+:      :+:    :+:   */
+/*   view_object.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 10:34:44 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/02 18:44:47 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:39:38 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ void	view_plane(t_data *data, void **objs, uint32_t w, uint32_t h)
 {
 	view_coordinate(data,
 		((t_plane *)objs[data->ren->s_index])->coordinate, w, h);
-	view_color(data,
-		((t_plane *)objs[data->ren->s_index])->color, w, h);
-	view_normal(data,
-		((t_plane *)objs[data->ren->s_index])->normal, w, h);
+	view_color(data, ((t_plane *)objs[data->ren->s_index])->color, w, h);
+	view_normal(data, ((t_plane *)objs[data->ren->s_index])->normal, w, h);
 }
 
 void	view_sphere(t_data *data, void **objs, uint32_t w, uint32_t h)

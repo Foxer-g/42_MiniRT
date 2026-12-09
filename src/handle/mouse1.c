@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 13:47:02 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/03 09:31:42 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:23:30 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ void	central_scroll(int key, void *param)
 	if ((key == M_SCROLL_DOWN || key == M_SCROLL_UP) && !data->ren->stor.ctrl)
 		zoom(data, key);
 	else if (data->ren->stor.ctrl && (data->ren->stor.radius
-			|| data->ren->stor.height || data->ren->stor.diameter)
+			|| data->ren->stor.height || data->ren->stor.diameter
+			|| data->ren->stor.param || data->ren->stor.brght)
 		&& (key == M_SCROLL_DOWN || key == M_SCROLL_UP))
 		mouse_touch_objs_data(data, key);
 	else if (data->ren->stor.ctrl

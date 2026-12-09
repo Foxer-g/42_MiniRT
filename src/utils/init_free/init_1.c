@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 11:20:04 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/07 09:22:51 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:10:42 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,11 @@ void	init_ren(t_data *data)
 	if (!ren)
 		data_malloc_error(data, ERR_MALOC, __func__);
 	data->ren = ren;
-	ren->offset_x = 0;
-	ren->offset_y = 0;
-	// ren->scale = 1;
 	ren->alpha = DEFAULT_ALPHA;
 	ren->beta = DEFAULT_BETA;
-	ren->gamma = 0;
+	ren->gamma = DEFAULT_GAMMA;
 	ren->s_index = 0;
+	ren->p_index = 0;
 	fill_control(data);
 }
 

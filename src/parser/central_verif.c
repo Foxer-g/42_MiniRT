@@ -6,28 +6,11 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 18:00:37 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/04 09:12:36 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:33:57 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "miniRT.h"
-
-static bool	offset_data(t_data *data)
-{
-	int64_t	i;
-
-	i = -1;
-	data->lights.coordinate.x -= data->cam_pos_one.x;
-	data->lights.coordinate.y -= data->cam_pos_one.y;
-	data->lights.coordinate.z -= data->cam_pos_one.z;
-	while (((void **)data->objs)[++i])
-	{
-		((t_plane **)(data->objs))[i]->coordinate.x -= data->cam_pos_one.x;
-		((t_plane **)(data->objs))[i]->coordinate.y -= data->cam_pos_one.y;
-		((t_plane **)(data->objs))[i]->coordinate.z -= data->cam_pos_one.z;
-	}
-	return (false);
-}
 
 bool	check_line(t_data *data)
 {
@@ -102,10 +85,9 @@ bool	central_verif(t_data *data, char **av)
 		return (true);
 	if (data->p.fd >= 0)
 		close(data->p.fd);
-	if (((t_header *)data->objs - 1)->count <= 0)
+	if (data->nb_objs <= 0)
 		return (error_generic(ERR_NO_OBJS, __func__, true));
-	if ((data->p.al && data->p.c && data->p.l))
-		return (offset_data(data));
-	else
+	if ((!data->p.al || !data->p.c || !data->p.l))
 		return (error_generic(ERR_NO_PARAM, __func__, true));
+	return (false);
 }
