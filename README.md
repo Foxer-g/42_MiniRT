@@ -137,6 +137,7 @@ The `scenes/` directory contains scenes to try the program:
 - [Scratchapixel](https://www.scratchapixel.com/): *Introduction to Ray
   Tracing* and the lessons on ray-geometry intersections
 - [MacroLibX](https://github.com/seekrs/MacroLibX): the graphics library
-- [Nvidia](https://raytracing-docs.nvidia.com/index.html): the nvidia ray-tracing documentation.
+- [Nvidia](https://raytracing-docs.nvidia.com/index.html): the Nvidia ray-tracing documentation.
+- [FXAA white paper](https://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf): the Nvidia FXAA white paper by Timothy Lottes.
 
 In this project AI has been used to understand and testing the rendering process.
