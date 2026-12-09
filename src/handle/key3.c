@@ -6,7 +6,7 @@
 /*   By: ethutin- <ethutin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 16:58:45 by ethutin-          #+#    #+#             */
-/*   Updated: 2026/12/09 07:17:03 by ethutin-         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:43:45 by ethutin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,8 @@ static bool	rotate_in_control(t_data *data, int key)
 		obj->normal.y = tmp * c - obj->normal.z * s;
 		obj->normal.z = tmp * s + obj->normal.z * c;
 	}
-	rotate_in_control_extend(obj, key, c, s);
+	else if (1)
+		rotate_in_control_extend(obj, key, c, s);
 	return (false);
 }
 
